@@ -273,6 +273,7 @@ export default function Navbar() {
                             <Mail size={18} />
                             Contact Support
                         </a>
+                        <CurrencySelector />
                     </div>
                 </div>
             )}
@@ -475,7 +476,7 @@ function CurrencySelector() {
             {open && (
                 <div style={{
                     position: 'absolute',
-                    bottom: 'calc(100% + 8px)',
+                    top: 'calc(100% + 8px)',
                     right: 0,
                     background: '#111',
                     border: '1px solid rgba(255,255,255,0.1)',
