@@ -5,7 +5,7 @@ import Link from 'next/link'
 import {
     Menu, X, Server, Cpu, Globe, Gamepad2, Shield, Cubes, Bot,
     Activity, Gamepad, Info, Phone, FileText, Lock, RotateCcw, AlertTriangle,
-    ChevronDown
+    ChevronDown, MessagesSquare, Mail
 } from 'lucide-react'
 
 const MEGA_ITEMS = {
@@ -220,11 +220,54 @@ export default function Navbar() {
                         <a href="https://store.royalweb.in/" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '0.95rem' }}>
                             Log In / Sign Up
                         </a>
-                        <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '8px' }}>
-                            <a href="https://discord.gg/j6CZhqgHRy" target="_blank" rel="noopener noreferrer" style={{ color: '#5865F2', fontSize: '0.9rem' }}>Discord</a>
-                            <span style={{ color: '#666', fontSize: '12px' }}>/</span>
-                            <a href="/contact" style={{ color: '#888', fontSize: '0.9rem' }}>Contact</a>
-                        </div>
+                        <a href="https://discord.gg/j6CZhqgHRy" target="_blank" rel="noopener noreferrer" style={{
+                            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
+                            width: '100%', padding: '12px 20px',
+                            background: 'rgba(88, 101, 242, 0.1)',
+                            border: '1px solid rgba(88, 101, 242, 0.2)',
+                            borderRadius: '12px',
+                            color: '#5865F2',
+                            fontSize: '0.95rem',
+                            fontWeight: '600',
+                            textDecoration: 'none',
+                            transition: 'all 0.2s',
+                        }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.background = 'rgba(88, 101, 242, 0.2)'
+                                e.currentTarget.style.borderColor = 'rgba(88, 101, 242, 0.4)'
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.background = 'rgba(88, 101, 242, 0.1)'
+                                e.currentTarget.style.borderColor = 'rgba(88, 101, 242, 0.2)'
+                            }}
+                        >
+                            <MessagesSquare size={18} fill="currentColor" />
+                            Discord Community
+                        </a>
+                        <a href="/contact" style={{
+                            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
+                            width: '100%', padding: '12px 20px',
+                            background: 'rgba(255,255,255,0.03)',
+                            border: '1px solid rgba(255,255,255,0.08)',
+                            borderRadius: '12px',
+                            color: '#fff',
+                            fontSize: '0.95rem',
+                            fontWeight: '600',
+                            textDecoration: 'none',
+                            transition: 'all 0.2s',
+                        }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.background = 'rgba(255,255,255,0.08)'
+                                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.background = 'rgba(255,255,255,0.03)'
+                                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
+                            }}
+                        >
+                            <Mail size={18} />
+                            Contact Support
+                        </a>
                     </div>
                 </div>
             )}
