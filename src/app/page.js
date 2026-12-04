@@ -277,130 +277,58 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Service Tabs - Compact */}
-            <section style={{ padding: '70px 16px 40px', position: 'relative', zIndex: 10 }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
-                        <div>
-                            <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '6px', letterSpacing: '-1px' }}>
-                                Our <span style={{ color: '#007bff' }}>Services</span>
-                            </h2>
-                            <p style={{ color: '#a0a0b0', fontSize: '0.95rem' }}>
-                                Choose the perfect solution for your project
-                            </p>
+            {/* Our Services - Description + Image + Button */}
+            <section style={{ padding: '80px 16px 40px', position: 'relative', zIndex: 10 }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '50px', alignItems: 'center' }}>
+                    <div style={{ textAlign: 'center', maxWidth: '700px' }}>
+                        <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
+                            Our Services
                         </div>
-                        <div style={{ display: 'flex', gap: '6px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '4px', flexWrap: 'wrap' }}>
-                            {services.map((s) => (
-                                <button
-                                    key={s.key}
-                                    onClick={() => setActiveTab(s.key)}
-                                    style={{
-                                        padding: '8px 20px',
-                                        borderRadius: '12px',
-                                        background: activeTab === s.key ? '#007bff' : 'transparent',
-                                        color: activeTab === s.key ? '#fff' : '#888',
-                                        fontSize: '0.9rem',
-                                        fontWeight: '600',
-                                        transition: 'all 0.2s',
-                                        border: 'none',
-                                        cursor: 'pointer',
-                                        whiteSpace: 'nowrap',
-                                    }}
-                                >
-                                    {s.title}
-                                </button>
-                            ))}
-                        </div>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '16px', letterSpacing: '-1px' }}>
+                            Choose the perfect solution for your project
+                        </h2>
+                        <p style={{ color: '#a0a0b0', fontSize: '1rem', lineHeight: 1.8, marginBottom: '30px' }}>
+                            Royal Tech Development offers premium cloud compute, dedicated servers, game hosting, and DDoS protection — built for developers, gamers, and businesses who demand performance, reliability, and enterprise-grade security.
+                        </p>
+                        <Link href="/vps" className="btn-primary" style={{ padding: '14px 36px', fontSize: '1rem' }}>
+                            View All Plans <ChevronRight size={18} />
+                        </Link>
                     </div>
 
-                    <div style={{
-                        background: 'rgba(15, 15, 20, 0.4)',
-                        border: '1px solid rgba(255,255,255,0.05)',
-                        borderRadius: '24px',
-                        padding: '40px',
-                        display: activeTab === 'dedicated' ? 'block' : 'grid',
-                        gridTemplateColumns: '1fr 1fr',
-                        gap: '32px',
-                    }}>
-                        <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                                <div style={{
-                                    background: 'rgba(0, 123, 255, 0.1)',
-                                    width: '44px',
-                                    height: '44px',
-                                    borderRadius: '12px',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                }}>
-                                    {services.find(s => s.key === activeTab)?.icon}
+                    <div style={{ width: '100%', maxWidth: '550px', display: 'flex', justifyContent: 'center' }}>
+                        <div style={{
+                            position: 'relative',
+                            width: '100%',
+                            height: '340px',
+                            background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%)',
+                            borderRadius: '28px',
+                            border: '1px solid rgba(255,255,255,0.08)',
+                            overflow: 'hidden',
+                            boxShadow: '0 30px 60px -20px rgba(0, 0, 0, 0.5)',
+                        }}>
+                            <img
+                                src="/images/vps12.png"
+                                alt="Server Infrastructure"
+                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, display: 'block' }}
+                            />
+                            <div style={{
+                                position: 'absolute',
+                                bottom: '20px',
+                                left: '20px',
+                                right: '20px',
+                                background: 'rgba(0, 0, 0, 0.55)',
+                                backdropFilter: 'blur(10px)',
+                                border: '1px solid rgba(255,255,255,0.08)',
+                                borderRadius: '16px',
+                                padding: '20px',
+                            }}>
+                                <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+                                    Premium Network
                                 </div>
-                                <span style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', padding: '3px 10px', borderRadius: '50px', fontSize: '10px', fontWeight: '800' }}>
-                                    {services.find(s => s.key === activeTab)?.badge}
-                                </span>
+                                <div style={{ fontSize: '1.4rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                                    99.99% Uptime
+                                </div>
                             </div>
-                            <h2 style={{ fontSize: '1.9rem', fontWeight: '900', marginBottom: '14px', lineHeight: 1.25 }}>
-                                {services.find(s => s.key === activeTab)?.title}
-                            </h2>
-                            <p style={{ color: '#a0a0b0', fontSize: '0.95rem', marginBottom: '20px', lineHeight: 1.7 }}>
-                                {services.find(s => s.key === activeTab)?.desc}
-                            </p>
-                            <ul style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                                {(services.find(s => s.key === activeTab)?.features || []).map((f, i) => (
-                                    <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#e0e0e0', fontSize: '0.9rem' }}>
-                                        <CheckCircle2 size={16} color="#007bff" />
-                                        {f}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                            {pricing.map((p) => (
-                                <div
-                                    key={p.plan}
-                                    style={{
-                                        background: p.popular ? 'linear-gradient(135deg, rgba(0,123,255,0.2) 0%, rgba(0,0,0,0.3) 100%)' : 'rgba(255,255,255,0.02)',
-                                        border: p.popular ? '1px solid rgba(0,123,255,0.3)' : '1px solid rgba(255,255,255,0.05)',
-                                        borderRadius: '20px',
-                                        padding: '28px',
-                                        position: 'relative',
-                                    }}
-                                >
-                                    {p.popular && (
-                                        <div style={{
-                                            position: 'absolute',
-                                            top: '14px',
-                                            right: '14px',
-                                            background: '#007bff',
-                                            color: '#fff',
-                                            fontSize: '9px',
-                                            fontWeight: '800',
-                                            padding: '3px 8px',
-                                            borderRadius: '50px',
-                                            letterSpacing: '1px',
-                                        }}>
-                                            POPULAR
-                                        </div>
-                                    )}
-                                    <h3 style={{ fontSize: '1.3rem', fontWeight: '800', marginBottom: '6px' }}>{p.plan}</h3>
-                                    <div style={{ fontSize: '2.2rem', fontWeight: '900', color: '#fff', marginBottom: '4px' }}>
-                                        {p.price}
-                                        <span style={{ fontSize: '0.9rem', color: '#a0a0b0', fontWeight: '500' }}>{p.priceDesc}</span>
-                                    </div>
-                                    <div style={{ fontSize: '0.85rem', color: '#888', marginBottom: '16px' }}>{p.specs}</div>
-                                    <ul style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '20px' }}>
-                                        {p.features.map((f, i) => (
-                                            <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#c0c0c0', fontSize: '0.85rem' }}>
-                                                <CheckCircle2 size={14} color="#007bff" />
-                                                {f}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <Link href={activeTab === 'dedicated' ? '/contact' : (activeTab === 'vps' ? '/vps' : '/game-hosting')} className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '10px', fontSize: '0.9rem' }}>
-                                        {services.find(s => s.key === activeTab)?.cta}
-                                    </Link>
-                                </div>
-                            ))}
                         </div>
                     </div>
                 </div>
