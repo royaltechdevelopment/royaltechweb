@@ -173,9 +173,8 @@ export default function Navbar() {
                 aria-label="Toggle menu"
                 style={{
                     position: 'fixed',
-                    top: '50%',
+                    top: '15px',
                     right: '20px',
-                    transform: 'translateY(-50%)',
                     zIndex: 10010,
                     display: 'none',
                     background: 'none',
