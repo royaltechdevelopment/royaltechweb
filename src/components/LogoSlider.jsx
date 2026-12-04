@@ -16,23 +16,23 @@ const logos = [
 
 export default function LogoSlider() {
     return (
-        <div style={{ padding: '60px 0', overflow: 'hidden' }}>
+        <div style={{ padding: '40px 0', overflow: 'hidden' }}>
             <div style={{ position: 'relative', display: 'flex', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                 <motion.div
                     animate={{ x: ['0%', '-25%'] }}
-                    transition={{ repeat: Infinity, ease: 'linear', duration: 30 }}
+                    transition={{ repeat: Infinity, ease: 'linear', duration: 25 }}
                     style={{ display: 'flex', alignItems: 'center', willChange: 'transform' }}
                 >
                     {[...logos, ...logos, ...logos].map((logo, index) => (
                         <React.Fragment key={index}>
-                            <div style={{ margin: '0 40px', display: 'flex', alignItems: 'center' }}>
+                            <div style={{ margin: '0 28px', display: 'flex', alignItems: 'center' }}>
                                 <img
                                     src={logo.url}
                                     alt={logo.name}
-                                    style={{ height: '45px', width: 'auto', maxWidth: '160px', objectFit: 'contain', opacity: 0.6 }}
+                                    style={{ height: '40px', width: 'auto', maxWidth: '140px', objectFit: 'contain', opacity: 0.55 }}
                                 />
                             </div>
-                            <div style={{ width: '50px', height: '1px', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)' }} />
+                            <div style={{ width: '40px', height: '1px', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent)' }} />
                         </React.Fragment>
                     ))}
                 </motion.div>

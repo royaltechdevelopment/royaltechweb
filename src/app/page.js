@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import {
@@ -54,7 +54,7 @@ export default function Home() {
             key: 'vps',
             title: 'Cloud VPS',
             subtitle: 'Instant Deploy KVM Instances',
-            icon: <Cpu size={48} color="#007bff" />,
+            icon: <Cpu size={40} color="#007bff" />,
             badge: 'Most Popular',
             desc: 'Deploy high-performance KVM VPS in seconds. NVMe storage, unmetered bandwidth, and DDoS protection included.',
             price: '₹300',
@@ -74,7 +74,7 @@ export default function Home() {
             key: 'game',
             title: 'Game Hosting',
             subtitle: 'Lag-Free Game Servers',
-            icon: <Gamepad2 size={48} color="#007bff" />,
+            icon: <Gamepad2 size={40} color="#007bff" />,
             badge: '20 TPS',
             desc: 'Minecraft, Rust, FiveM, and more. Optimized for gamers with ultra-low latency and one-click modpack installation.',
             price: '₹140',
@@ -94,7 +94,7 @@ export default function Home() {
             key: 'dedicated',
             title: 'Dedicated Servers',
             subtitle: 'Bare Metal Power',
-            icon: <Server size={48} color="#007bff" />,
+            icon: <Server size={40} color="#007bff" />,
             badge: 'Enterprise',
             desc: 'Full bare metal servers for demanding workloads. Complete hardware isolation and enterprise-grade network.',
             price: 'Custom',
@@ -114,24 +114,24 @@ export default function Home() {
 
     const features = [
         {
-            icon: <Zap size={40} color="#007bff" />,
+            icon: <Zap size={36} color="#007bff" />,
             title: 'Instant Setup',
-            desc: 'Your service is provisioned and ready within 60 seconds of payment confirmation.',
+            desc: 'Your service is provisioned within 60 seconds of payment.',
         },
         {
-            icon: <ShieldCheck size={40} color="#007bff" />,
+            icon: <ShieldCheck size={36} color="#007bff" />,
             title: 'DDoS Protected',
-            desc: 'Multi-Tbps DDoS mitigation keeps your servers online during the largest attacks.',
+            desc: 'Multi-Tbps DDoS mitigation keeps your servers online.',
         },
         {
-            icon: <Cpu size={40} color="#007bff" />,
+            icon: <Cpu size={36} color="#007bff" />,
             title: 'Premium Hardware',
-            desc: 'Latest generation Intel and AMD processors with enterprise NVMe storage.',
+            desc: 'Latest Intel & AMD processors with NVMe storage.',
         },
         {
-            icon: <Globe size={40} color="#007bff" />,
+            icon: <Globe size={36} color="#007bff" />,
             title: 'Global Network',
-            desc: 'Datacenters in USA, India, and Singapore for low latency worldwide.',
+            desc: 'Datacenters in USA, India, Singapore.',
         },
     ]
 
@@ -152,156 +152,159 @@ export default function Home() {
     const pricing = activeTab === 'vps' ? pricingVPS : activeTab === 'game' ? pricingGame : []
 
     return (
-        <div style={{ minHeight: '100vh', position: 'relative' }}>
+        <div style={{ minHeight: '100vh', position: 'relative', overflowX: 'hidden' }}>
             {/* Background Decoration */}
             <div className="light-rays" />
 
-            {/* Hero Section - Different Layout */}
-            <section style={{ position: 'relative', zIndex: 10, padding: '140px 20px 120px' }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'center' }}>
-                    <div>
-                        <div style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '10px',
-                            background: 'rgba(0, 123, 255, 0.1)',
-                            border: '1px solid rgba(0, 123, 255, 0.2)',
-                            padding: '10px 20px',
-                            borderRadius: '50px',
-                            fontSize: '13px',
-                            fontWeight: '700',
-                            color: '#007bff',
-                            marginBottom: '24px',
-                            width: 'fit-content',
-                        }}>
-                            <span style={{ width: '8px', height: '8px', background: '#007bff', borderRadius: '50%', boxShadow: '0 0 10px #007bff' }}></span>
-                            Premium Infrastructure
+            {/* Hero Section - Compact & Mobile Friendly */}
+            <section style={{
+                position: 'relative',
+                zIndex: 10,
+                padding: '100px 16px 60px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '40px',
+            }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+                    <div style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        background: 'rgba(0, 123, 255, 0.1)',
+                        border: '1px solid rgba(0, 123, 255, 0.2)',
+                        padding: '8px 16px',
+                        borderRadius: '50px',
+                        fontSize: '12px',
+                        fontWeight: '700',
+                        color: '#007bff',
+                        marginBottom: '16px',
+                        width: 'fit-content',
+                    }}>
+                        <span style={{ width: '7px', height: '7px', background: '#007bff', borderRadius: '50%', boxShadow: '0 0 8px #007bff' }}></span>
+                        Premium Infrastructure
+                    </div>
+                    <h1 style={{
+                        fontSize: '2.8rem',
+                        fontWeight: '900',
+                        lineHeight: 1.15,
+                        marginBottom: '20px',
+                        letterSpacing: '-1px',
+                        textAlign: 'center',
+                    }}>
+                        Deploy <span style={{ color: '#007bff' }}>Your Server</span><br />
+                        in Seconds
+                    </h1>
+                    <p style={{
+                        fontSize: '1rem',
+                        color: '#a0a0b0',
+                        marginBottom: '28px',
+                        maxWidth: '560px',
+                        lineHeight: 1.6,
+                        textAlign: 'center',
+                    }}>
+                        Experience raw performance and enterprise-grade DDoS protection for your game servers,
+                        VPS, and dedicated infrastructure. Built for developers and gamers.
+                    </p>
+                    <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                        <Link href="/vps" className="btn-primary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
+                            Get Started <ChevronRight size={18} />
+                        </Link>
+                        <Link href="/game-hosting" className="btn-secondary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
+                            View Games
+                        </Link>
+                    </div>
+                    <div style={{ marginTop: '28px', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                            <DollarSign size={14} color="#007bff" />
+                            <span>Prices in INR</span>
                         </div>
-                        <h1 style={{
-                            fontSize: '4.5rem',
-                            fontWeight: '900',
-                            lineHeight: 1.1,
-                            marginBottom: '24px',
-                            letterSpacing: '-2px',
-                        }}>
-                            Deploy <span style={{ color: '#007bff' }}>Your Server</span><br />
-                            in Seconds
-                        </h1>
-                        <p style={{
-                            fontSize: '1.2rem',
-                            color: '#a0a0b0',
-                            marginBottom: '40px',
-                            maxWidth: '520px',
-                            lineHeight: 1.7,
-                        }}>
-                            Experience raw performance and enterprise-grade DDoS protection for your game servers,
-                            VPS, and dedicated infrastructure. Built for developers and gamers.
-                        </p>
-                        <div style={{ display: 'flex', gap: '16px' }}>
-                            <Link href="/vps" className="btn-primary" style={{ padding: '16px 32px', fontSize: '1rem' }}>
-                                Get Started <ChevronRight size={20} />
-                            </Link>
-                            <Link href="/game-hosting" className="btn-secondary" style={{ padding: '16px 32px', fontSize: '1rem' }}>
-                                View Games
-                            </Link>
+                        <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                            <Shield size={14} color="#007bff" />
+                            <span>DDoS Protected</span>
                         </div>
-                        <div style={{ marginTop: '40px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#888', fontSize: '13px' }}>
-                                <DollarSign size={14} color="#007bff" />
-                                <span>Prices in INR</span>
-                            </div>
-                            <div style={{ width: '1px', height: '16px', background: 'rgba(255,255,255,0.1)' }}></div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#888', fontSize: '13px' }}>
-                                <Shield size={14} color="#007bff" />
-                                <span>DDoS Protected</span>
-                            </div>
-                            <div style={{ width: '1px', height: '16px', background: 'rgba(255,255,255,0.1)' }}></div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#888', fontSize: '13px' }}>
-                                <Play size={14} color="#007bff" />
-                                <span>24/7 Uptime</span>
-                            </div>
+                        <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                            <Play size={14} color="#007bff" />
+                            <span>24/7 Uptime</span>
                         </div>
                     </div>
+                </div>
 
-                    {/* Hero Image - Different */}
-                    <div style={{ position: 'relative', height: '500px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                        <div style={{
-                            position: 'relative',
-                            width: '420px',
-                            height: '420px',
-                            background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.15) 0%, rgba(0, 0, 0, 0.4) 100%)',
-                            borderRadius: '32px',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                            overflow: 'hidden',
-                            boxShadow: '0 40px 80px -20px rgba(0, 0, 0, 0.6)',
-                        }}>
-                            <img
-                                src="/images/vps12.png"
-                                alt="Server Infrastructure"
-                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }}
-                            />
-                            <div style={{
-                                position: 'absolute',
-                                bottom: '20px',
-                                left: '20px',
-                                right: '20px',
-                                background: 'rgba(0, 0, 0, 0.6)',
-                                backdropFilter: 'blur(12px)',
-                                border: '1px solid rgba(255,255,255,0.1)',
-                                borderRadius: '16px',
-                                padding: '20px',
-                            }}>
-                                <div style={{ color: '#888', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
-                                    Live Network
-                                </div>
-                                <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                                    99.99% Uptime
-                                </div>
-                            </div>
-                        </div>
+                {/* Hero Image - responsive sizing */}
+                <div style={{
+                    maxWidth: '1200px',
+                    margin: '0 auto',
+                    width: '100%',
+                    display: 'flex',
+                    justifyContent: 'center',
+                }}>
+                    <div style={{
+                        position: 'relative',
+                        width: '100%',
+                        maxWidth: '450px',
+                        height: '380px',
+                        background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%)',
+                        borderRadius: '28px',
+                        border: '1px solid rgba(255,255,255,0.08)',
+                        overflow: 'hidden',
+                        boxShadow: '0 30px 60px -20px rgba(0, 0, 0, 0.5)',
+                    }}>
+                        <img
+                            src="/images/vps12.png"
+                            alt="Server Infrastructure"
+                            style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, display: 'block' }}
+                        />
                         <div style={{
                             position: 'absolute',
-                            top: '-40px',
-                            right: '-40px',
-                            width: '160px',
-                            height: '160px',
-                            background: 'linear-gradient(135deg, #007bff, #5d2df5)',
-                            borderRadius: '50%',
-                            filter: 'blur(60px)',
-                            opacity: 0.4,
-                            zIndex: -1,
-                        }} />
+                            bottom: '16px',
+                            left: '16px',
+                            right: '16px',
+                            background: 'rgba(0, 0, 0, 0.55)',
+                            backdropFilter: 'blur(10px)',
+                            border: '1px solid rgba(255,255,255,0.08)',
+                            borderRadius: '14px',
+                            padding: '14px',
+                        }}>
+                            <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+                                Live Network
+                            </div>
+                            <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                                99.99% Uptime
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* Service Tabs - Different Layout */}
-            <section style={{ padding: '100px 20px 60px', position: 'relative', zIndex: 10 }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px' }}>
+            {/* Service Tabs - Compact */}
+            <section style={{ padding: '70px 16px 40px', position: 'relative', zIndex: 10 }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
                         <div>
-                            <h2 style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '8px' }}>
+                            <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '6px', letterSpacing: '-1px' }}>
                                 Our <span style={{ color: '#007bff' }}>Services</span>
                             </h2>
-                            <p style={{ color: '#a0a0b0', fontSize: '1.1rem' }}>
+                            <p style={{ color: '#a0a0b0', fontSize: '0.95rem' }}>
                                 Choose the perfect solution for your project
                             </p>
                         </div>
-                        <div style={{ display: 'flex', gap: '8px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '4px' }}>
+                        <div style={{ display: 'flex', gap: '6px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '4px', flexWrap: 'wrap' }}>
                             {services.map((s) => (
                                 <button
                                     key={s.key}
                                     onClick={() => setActiveTab(s.key)}
                                     style={{
-                                        padding: '10px 24px',
+                                        padding: '8px 20px',
                                         borderRadius: '12px',
                                         background: activeTab === s.key ? '#007bff' : 'transparent',
                                         color: activeTab === s.key ? '#fff' : '#888',
-                                        fontSize: '0.95rem',
+                                        fontSize: '0.9rem',
                                         fontWeight: '600',
                                         transition: 'all 0.2s',
                                         border: 'none',
                                         cursor: 'pointer',
+                                        whiteSpace: 'nowrap',
                                     }}
                                 >
                                     {s.title}
@@ -313,87 +316,87 @@ export default function Home() {
                     <div style={{
                         background: 'rgba(15, 15, 20, 0.4)',
                         border: '1px solid rgba(255,255,255,0.05)',
-                        borderRadius: '30px',
-                        padding: '60px',
-                        display: 'grid',
+                        borderRadius: '24px',
+                        padding: '40px',
+                        display: activeTab === 'dedicated' ? 'block' : 'grid',
                         gridTemplateColumns: '1fr 1fr',
-                        gap: '40px',
+                        gap: '32px',
                     }}>
                         <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
                                 <div style={{
                                     background: 'rgba(0, 123, 255, 0.1)',
-                                    width: '48px',
-                                    height: '48px',
-                                    borderRadius: '14px',
+                                    width: '44px',
+                                    height: '44px',
+                                    borderRadius: '12px',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                 }}>
                                     {services.find(s => s.key === activeTab)?.icon}
                                 </div>
-                                <span style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', padding: '4px 12px', borderRadius: '50px', fontSize: '11px', fontWeight: '800' }}>
+                                <span style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', padding: '3px 10px', borderRadius: '50px', fontSize: '10px', fontWeight: '800' }}>
                                     {services.find(s => s.key === activeTab)?.badge}
                                 </span>
                             </div>
-                            <h2 style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '16px', lineHeight: 1.2 }}>
+                            <h2 style={{ fontSize: '1.9rem', fontWeight: '900', marginBottom: '14px', lineHeight: 1.25 }}>
                                 {services.find(s => s.key === activeTab)?.title}
                             </h2>
-                            <p style={{ color: '#a0a0b0', fontSize: '1.1rem', marginBottom: '24px', lineHeight: 1.7 }}>
+                            <p style={{ color: '#a0a0b0', fontSize: '0.95rem', marginBottom: '20px', lineHeight: 1.7 }}>
                                 {services.find(s => s.key === activeTab)?.desc}
                             </p>
-                            <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                            <ul style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                                 {(services.find(s => s.key === activeTab)?.features || []).map((f, i) => (
-                                    <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#e0e0e0', fontSize: '1rem' }}>
+                                    <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#e0e0e0', fontSize: '0.9rem' }}>
                                         <CheckCircle2 size={16} color="#007bff" />
                                         {f}
                                     </li>
                                 ))}
                             </ul>
                         </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                             {pricing.map((p) => (
                                 <div
                                     key={p.plan}
                                     style={{
                                         background: p.popular ? 'linear-gradient(135deg, rgba(0,123,255,0.2) 0%, rgba(0,0,0,0.3) 100%)' : 'rgba(255,255,255,0.02)',
                                         border: p.popular ? '1px solid rgba(0,123,255,0.3)' : '1px solid rgba(255,255,255,0.05)',
-                                        borderRadius: '24px',
-                                        padding: '32px',
+                                        borderRadius: '20px',
+                                        padding: '28px',
                                         position: 'relative',
                                     }}
                                 >
                                     {p.popular && (
                                         <div style={{
                                             position: 'absolute',
-                                            top: '16px',
-                                            right: '16px',
+                                            top: '14px',
+                                            right: '14px',
                                             background: '#007bff',
                                             color: '#fff',
-                                            fontSize: '10px',
+                                            fontSize: '9px',
                                             fontWeight: '800',
-                                            padding: '4px 10px',
+                                            padding: '3px 8px',
                                             borderRadius: '50px',
                                             letterSpacing: '1px',
                                         }}>
                                             POPULAR
                                         </div>
                                     )}
-                                    <h3 style={{ fontSize: '1.4rem', fontWeight: '800', marginBottom: '8px' }}>{p.plan}</h3>
-                                    <div style={{ fontSize: '2.6rem', fontWeight: '900', color: '#fff', marginBottom: '4px' }}>
+                                    <h3 style={{ fontSize: '1.3rem', fontWeight: '800', marginBottom: '6px' }}>{p.plan}</h3>
+                                    <div style={{ fontSize: '2.2rem', fontWeight: '900', color: '#fff', marginBottom: '4px' }}>
                                         {p.price}
-                                        <span style={{ fontSize: '1rem', color: '#a0a0b0', fontWeight: '500' }}>{p.priceDesc}</span>
+                                        <span style={{ fontSize: '0.9rem', color: '#a0a0b0', fontWeight: '500' }}>{p.priceDesc}</span>
                                     </div>
-                                    <div style={{ fontSize: '0.9rem', color: '#888', marginBottom: '20px' }}>{p.specs}</div>
-                                    <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
+                                    <div style={{ fontSize: '0.85rem', color: '#888', marginBottom: '16px' }}>{p.specs}</div>
+                                    <ul style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '20px' }}>
                                         {p.features.map((f, i) => (
-                                            <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#c0c0c0', fontSize: '0.9rem' }}>
+                                            <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#c0c0c0', fontSize: '0.85rem' }}>
                                                 <CheckCircle2 size={14} color="#007bff" />
                                                 {f}
                                             </li>
                                         ))}
                                     </ul>
-                                    <Link href={activeTab === 'dedicated' ? '/contact' : (activeTab === 'vps' ? '/vps' : '/game-hosting')} className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px' }}>
+                                    <Link href={activeTab === 'dedicated' ? '/contact' : (activeTab === 'vps' ? '/vps' : '/game-hosting')} className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '10px', fontSize: '0.9rem' }}>
                                         {services.find(s => s.key === activeTab)?.cta}
                                     </Link>
                                 </div>
@@ -403,25 +406,25 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Features Grid - Different */}
-            <section style={{ padding: '100px 20px', background: 'rgba(255,255,255,0.02)' }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-                    <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-                        <h2 style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '16px' }}>
+            {/* Features Grid - Compact */}
+            <section style={{ padding: '70px 16px', background: 'rgba(255,255,255,0.02)' }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '12px' }}>
                             Why <span style={{ color: '#007bff' }}>Royal Tech</span>?
                         </h2>
-                        <p style={{ color: '#a0a0b0', fontSize: '1.1rem', maxWidth: '600px', margin: '0 auto' }}>
+                        <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
                             Everything you need to launch and scale your online presence.
                         </p>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
                         {features.map((f) => (
-                            <div key={f.title} className="glass-card" style={{ padding: '32px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                <div style={{ width: '48px', height: '48px', background: 'rgba(0, 123, 255, 0.1)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <div key={f.title} className="glass-card" style={{ padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                                <div style={{ width: '44px', height: '44px', background: 'rgba(0, 123, 255, 0.1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                     {f.icon}
                                 </div>
-                                <h3 style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff' }}>{f.title}</h3>
-                                <p style={{ color: '#a0a0b0', fontSize: '0.95rem', lineHeight: 1.6 }}>{f.desc}</p>
+                                <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#fff' }}>{f.title}</h3>
+                                <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6 }}>{f.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -431,31 +434,31 @@ export default function Home() {
             {/* Logo Slider */}
             <LogoSlider />
 
-            {/* CTA Section - Different */}
-            <section style={{ padding: '100px 20px' }}>
+            {/* CTA Section - Compact */}
+            <section style={{ padding: '70px 16px' }}>
                 <div style={{
                     maxWidth: '1200px',
                     margin: '0 auto',
                     background: 'linear-gradient(135deg, #007bff 0%, #5d2df5 100%)',
-                    borderRadius: '30px',
-                    padding: '80px 60px',
+                    borderRadius: '28px',
+                    padding: '60px 40px',
                     textAlign: 'center',
                     position: 'relative',
                     overflow: 'hidden',
                 }}>
-                    <div style={{ position: 'absolute', top: '-50%', right: '-10%', width: '400px', height: '400px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%', filter: 'blur(80px)', zIndex: 0 }} />
+                    <div style={{ position: 'absolute', top: '-40%', right: '-8%', width: '300px', height: '300px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%', filter: 'blur(60px)', zIndex: 0 }} />
                     <div style={{ position: 'relative', zIndex: 10 }}>
-                        <h2 style={{ fontSize: '3rem', fontWeight: '900', color: '#fff', marginBottom: '20px' }}>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', color: '#fff', marginBottom: '16px' }}>
                             Ready to <span style={{ color: '#fff' }}>Launch?</span>
                         </h2>
-                        <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '1.2rem', marginBottom: '40px', maxWidth: '500px', margin: '0 auto 40px' }}>
+                        <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.95rem', marginBottom: '28px', maxWidth: '500px', margin: '0 auto 28px' }}>
                             Join thousands of developers and gamers who trust Royal Tech Development for their infrastructure.
                         </p>
-                        <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-                            <Link href="/vps" className="btn-secondary" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', padding: '14px 32px' }}>
+                        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                            <Link href="/vps" className="btn-secondary" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', padding: '10px 24px' }}>
                                 Start Free Trial
                             </Link>
-                            <Link href="/contact" className="btn-primary" style={{ padding: '14px 32px', background: '#fff', color: '#007bff', boxShadow: 'none' }}>
+                            <Link href="/contact" className="btn-primary" style={{ padding: '10px 24px', background: '#fff', color: '#007bff', boxShadow: 'none', fontWeight: '700' }}>
                                 Contact Sales
                             </Link>
                         </div>
@@ -488,7 +491,7 @@ export default function Home() {
                     onClick={(e) => e.stopPropagation()}
                     style={{
                         background: '#0c0c15',
-                        padding: '40px',
+                        padding: '32px',
                         borderRadius: '24px',
                         border: '1px solid rgba(0, 123, 255, 0.3)',
                         width: '90%',
@@ -499,26 +502,26 @@ export default function Home() {
                 >
                     <button
                         onClick={() => setPingModalOpen(false)}
-                        style={{ position: 'absolute', top: '20px', right: '20px', color: '#888', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                        style={{ position: 'absolute', top: '16px', right: '16px', color: '#888', background: 'transparent', border: 'none', cursor: 'pointer' }}
                     >
                         <X size={24} />
                     </button>
 
-                    <h3 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: '#fff' }}>
+                    <h3 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#fff' }}>
                         <Globe color="#007bff" /> Network Test
                     </h3>
 
-                    <p style={{ color: '#888', marginBottom: '30px', fontSize: '1rem' }}>
+                    <p style={{ color: '#888', marginBottom: '24px', fontSize: '0.9rem' }}>
                         Test latency to our datacenter locations.
                     </p>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', marginBottom: '30px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
                         <select
                             value={pingLocation}
                             onChange={(e) => { setPingLocation(e.target.value); setPingResult(null); }}
                             style={{
-                                width: '100%', padding: '15px', borderRadius: '12px', background: 'rgba(255,255,255,0.05)',
-                                border: '1px solid rgba(255,255,255,0.1)', color: '#fff', fontSize: '1rem',
+                                width: '100%', padding: '14px', borderRadius: '12px', background: 'rgba(255,255,255,0.05)',
+                                border: '1px solid rgba(255,255,255,0.1)', color: '#fff', fontSize: '0.95rem',
                                 outline: 'none', cursor: 'pointer',
                             }}
                         >
@@ -528,22 +531,22 @@ export default function Home() {
                         </select>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         <button
                             onClick={handlePing}
                             disabled={isPinging}
                             className="btn-primary"
-                            style={{ flex: 1, padding: '15px', justifyContent: 'center' }}
+                            style={{ flex: 1, padding: '14px', justifyContent: 'center', fontSize: '0.95rem' }}
                         >
                             {isPinging ? 'Pinging...' : 'Start Ping'}
                         </button>
 
                         <div style={{
-                            flex: 1, background: 'rgba(255,255,255,0.02)', borderRadius: '12px', padding: '15px',
+                            flex: 1, background: 'rgba(255,255,255,0.02)', borderRadius: '12px', padding: '14px',
                             border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px'
                         }}>
                             <Wifi color={pingResult ? "var(--primary)" : "#666"} size={20} />
-                            <span style={{ fontSize: '1.2rem', fontWeight: 700, color: pingResult ? '#fff' : '#666' }}>
+                            <span style={{ fontSize: '1.1rem', fontWeight: 700, color: pingResult ? '#fff' : '#666' }}>
                                 {pingResult ? `${pingResult} ms` : '---'}
                             </span>
                         </div>

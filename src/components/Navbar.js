@@ -10,16 +10,16 @@ import {
 
 const MEGA_ITEMS = {
     compute: [
-        { href: '/vps', icon: <Cpu size={20} />, title: 'VPS Hosting', desc: 'High-performance KVM nodes' },
-        { href: '/dedicated-servers', icon: <Server size={20} />, title: 'Dedicated Servers', desc: 'Bare metal power' },
-        { href: '/web-hosting', icon: <Globe size={20} />, title: 'Web Hosting', desc: 'cPanel optimizations' },
-        { href: '/bot-hosting', icon: <Bot size={20} />, title: 'Bot Hosting', desc: 'Reliable 24/7 nodes' },
+        { href: '/vps', icon: <Cpu size={18} />, title: 'VPS Hosting', desc: 'High-performance KVM nodes' },
+        { href: '/dedicated-servers', icon: <Server size={18} />, title: 'Dedicated Servers', desc: 'Bare metal power' },
+        { href: '/web-hosting', icon: <Globe size={18} />, title: 'Web Hosting', desc: 'cPanel optimizations' },
+        { href: '/bot-hosting', icon: <Bot size={18} />, title: 'Bot Hosting', desc: 'Reliable 24/7 nodes' },
     ],
     gaming: [
-        { href: '/game-hosting', icon: <Gamepad size={20} />, title: 'All Game Servers', desc: 'View all supported games' },
-        { href: '/minecraft', icon: <Gamepad2 size={20} />, title: 'Minecraft Hosting', desc: 'Perfect 20 TPS performance' },
-        { href: '/game-proxy', icon: <Activity size={20} />, title: 'Game Proxy', desc: 'DDoS protected routing' },
-        { href: '/ddos-protection', icon: <Shield size={20} />, title: 'DDoS Protection', desc: 'Advanced network security' },
+        { href: '/game-hosting', icon: <Gamepad size={18} />, title: 'All Game Servers', desc: 'View all supported games' },
+        { href: '/minecraft', icon: <Gamepad2 size={18} />, title: 'Minecraft Hosting', desc: 'Perfect 20 TPS performance' },
+        { href: '/game-proxy', icon: <Activity size={18} />, title: 'Game Proxy', desc: 'DDoS protected routing' },
+        { href: '/ddos-protection', icon: <Shield size={18} />, title: 'DDoS Protection', desc: 'Advanced network security' },
     ],
     company: [
         { href: '/about', icon: <Info size={16} />, title: 'About Us' },
@@ -62,31 +62,33 @@ export default function Navbar() {
             {/* Desktop Navbar */}
             <nav className="desktop-nav" style={{
                 position: 'fixed',
-                top: '20px',
+                top: '15px',
                 left: '50%',
                 transform: 'translateX(-50%)',
                 width: '94%',
-                maxWidth: '1280px',
-                background: 'rgba(10, 10, 12, 0.9)',
-                backdropFilter: 'blur(24px)',
+                maxWidth: '1200px',
+                background: 'rgba(10, 10, 12, 0.85)',
+                backdropFilter: 'blur(20px)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '30px',
+                borderRadius: '24px',
                 zIndex: 1000,
-                padding: '0 32px',
-                transition: 'all 0.4s ease',
+                padding: '0 24px',
+                transition: 'all 0.3s ease',
+                height: '64px',
             }}>
                 <div style={{
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    height: '72px',
+                    height: '64px',
+                    width: '100%',
                 }}>
                     {/* Logo */}
-                    <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <img src="/images/smarty.png" alt="Royal Tech Development" style={{ height: '26px', width: 'auto' }} />
+                    <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <img src="/images/smarty.png" alt="Royal Tech Development" style={{ height: '24px', width: 'auto' }} />
                         <span style={{
                             color: '#fff',
-                            fontSize: '20px',
+                            fontSize: '17px',
                             fontWeight: '800',
                             letterSpacing: '-0.5px',
                             background: 'linear-gradient(90deg, #fff, #007bff)',
@@ -97,8 +99,8 @@ export default function Navbar() {
                         </span>
                     </Link>
 
-                    {/* Desktop Menu Links */}
-                    <div style={{ display: 'flex', gap: '34px' }}>
+                    {/* Desktop Menu Links (hidden on mobile) */}
+                    <div style={{ display: 'flex', gap: '28px', flex: 1, justifyContent: 'center' }}>
                         <DesktopNavItem
                             title="Products"
                             items={[
@@ -126,19 +128,20 @@ export default function Navbar() {
                     </div>
 
                     {/* Actions */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <a
                             href="https://store.royalweb.in/"
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{
-                                fontSize: '13px',
+                                fontSize: '12px',
                                 fontWeight: '600',
-                                padding: '8px 18px',
+                                padding: '7px 16px',
                                 background: '#000',
                                 borderRadius: '50px',
                                 border: '1px solid rgba(255,255,255,0.1)',
                                 color: '#fff',
+                                whiteSpace: 'nowrap',
                             }}
                         >
                             Log In
@@ -148,12 +151,13 @@ export default function Navbar() {
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{
-                                fontSize: '13px',
+                                fontSize: '12px',
                                 fontWeight: '600',
-                                padding: '8px 22px',
+                                padding: '7px 18px',
                                 background: 'var(--primary)',
                                 borderRadius: '50px',
                                 color: '#fff',
+                                whiteSpace: 'nowrap',
                             }}
                         >
                             Sign Up
@@ -162,8 +166,20 @@ export default function Navbar() {
                 </div>
             </nav>
 
-            {/* Mobile Hamburger */}
-            <button className="hamburger" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
+            {/* Mobile Hamburger - Right side */}
+            <button
+                className="hamburger"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label="Toggle menu"
+                style={{
+                    position: 'fixed',
+                    top: '20px',
+                    right: '20px',
+                    zIndex: 10010,
+                    display: 'none',
+                    '@media (max-width: 900px)': { display: 'flex' },
+                }}
+            >
                 <span></span>
                 <span></span>
                 <span></span>
@@ -171,12 +187,12 @@ export default function Navbar() {
 
             {/* Mobile Overlay */}
             {mobileOpen && (
-                <div className="mobile-nav-overlay" onClick={() => setMobileOpen(false)}>
-                    <div className="mobile-nav-header" onClick={(e) => e.stopPropagation()}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            <img src="/images/smarty.png" alt="Royal Tech Development" style={{ height: '26px' }} />
+                <div className="mobile-nav-overlay" onClick={() => setMobileOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(2, 2, 2, 0.98)', backdropFilter: 'blur(24px)', display: 'flex', flexDirection: 'column' }}>
+                    <div className="mobile-nav-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 24px', borderBottom: '1px solid rgba(255,255,255,0.08)' }} onClick={(e) => e.stopPropagation()}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <img src="/images/smarty.png" alt="Royal Tech Development" style={{ height: '24px' }} />
                             <span style={{
-                                fontSize: '18px',
+                                fontSize: '17px',
                                 fontWeight: '800',
                                 color: '#fff',
                                 background: 'linear-gradient(90deg, #fff, #007bff)',
@@ -186,43 +202,28 @@ export default function Navbar() {
                                 Royal Tech Development
                             </span>
                         </div>
-                        <button onClick={() => setMobileOpen(false)} className="mobile-close">
-                            <X size={26} />
+                        <button onClick={() => setMobileOpen(false)} style={{ background: 'none', border: 'none', padding: '4px' }}>
+                            <X size={24} />
                         </button>
                     </div>
 
-                    <div className="mobile-nav-list" onClick={(e) => e.stopPropagation()}>
-                        <MobileMenuSection
-                            title="Products"
-                            groups={[
-                                { group: 'COMPUTE HOSTING', items: MEGA_ITEMS.compute },
-                                { group: 'GAME HOSTING', items: MEGA_ITEMS.gaming },
-                            ]}
-                        />
-                        <MobileMenuSection
-                            title="Company"
-                            groups={[{ group: '', items: MEGA_ITEMS.company }]}
-                        />
-                        <MobileMenuSection
-                            title="Legal"
-                            groups={[{ group: '', items: MEGA_ITEMS.legal }]}
-                        />
+                    <div className="mobile-nav-list" style={{ flex: 1, padding: '24px', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
+                        <MobileMenuSection title="Products" groups={[
+                            { group: 'COMPUTE HOSTING', items: MEGA_ITEMS.compute },
+                            { group: 'GAME HOSTING', items: MEGA_ITEMS.gaming },
+                        ]} />
+                        <MobileMenuSection title="Company" groups={[{ group: '', items: MEGA_ITEMS.company }]} />
+                        <MobileMenuSection title="Legal" groups={[{ group: '', items: MEGA_ITEMS.legal }]} />
                     </div>
 
-                    <div className="mobile-nav-actions" onClick={(e) => e.stopPropagation()}>
-                        <a
-                            href="https://store.royalweb.in/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-primary"
-                            style={{ width: '100%', justifyContent: 'center' }}
-                        >
+                    <div className="mobile-nav-actions" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', borderTop: '1px solid rgba(255,255,255,0.08)' }} onClick={(e) => e.stopPropagation()}>
+                        <a href="https://store.royalweb.in/" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '0.95rem' }}>
                             Log In / Sign Up
                         </a>
                         <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '8px' }}>
-                            <a href="https://discord.gg/j6CZhqgHRy" target="_blank" rel="noopener noreferrer" style={{ color: '#5865F2' }}>Discord</a>
+                            <a href="https://discord.gg/j6CZhqgHRy" target="_blank" rel="noopener noreferrer" style={{ color: '#5865F2', fontSize: '0.9rem' }}>Discord</a>
                             <span style={{ color: '#666', fontSize: '12px' }}>/</span>
-                            <a href="/contact" style={{ color: '#888' }}>Contact</a>
+                            <a href="/contact" style={{ color: '#888', fontSize: '0.9rem' }}>Contact</a>
                         </div>
                     </div>
                 </div>
@@ -234,8 +235,7 @@ export default function Navbar() {
 function DesktopNavItem({ title, items, key, isOpen, onToggle }) {
     return (
         <div
-            className="desktop-nav-item"
-            style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '72px' }}
+            style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '64px' }}
             onMouseEnter={() => onToggle()}
             onMouseLeave={() => onToggle()}
         >
@@ -244,35 +244,35 @@ function DesktopNavItem({ title, items, key, isOpen, onToggle }) {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    padding: '26px 0',
-                    fontSize: '14px',
+                    padding: '22px 0',
+                    fontSize: '13px',
                     fontWeight: '700',
                     color: isOpen ? 'var(--primary)' : '#fff',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                 }}
             >
-                {title} <ChevronDown size={12} style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+                {title} <ChevronDown size={10} style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
             </div>
 
             {isOpen && (
-                <div className="desktop-mega" style={{
+                <div style={{
                     position: 'absolute',
                     top: '100%',
                     left: '50%',
-                    transform: 'translateX(-50%) translateY(10px)',
+                    transform: 'translateX(-50%) translateY(8px)',
                     background: '#060608',
                     border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '20px',
-                    padding: '30px',
-                    boxShadow: '0 24px 48px rgba(0,0,0,0.7)',
-                    minWidth: '560px',
+                    borderRadius: '16px',
+                    padding: '24px',
+                    boxShadow: '0 20px 40px rgba(0,0,0,0.7)',
+                    minWidth: '520px',
                     opacity: '1',
                     visibility: 'visible',
-                    transition: 'all 0.3s',
+                    transition: 'all 0.2s',
                     zIndex: 999,
                 }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '30px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}>
                         {items.map((group, gi) => (
                             <div key={gi}>
                                 {group.group && (
@@ -280,11 +280,11 @@ function DesktopNavItem({ title, items, key, isOpen, onToggle }) {
                                         fontSize: '10px',
                                         color: '#888',
                                         letterSpacing: '1.5px',
-                                        marginBottom: '16px',
+                                        marginBottom: '14px',
                                         textTransform: 'uppercase',
                                     }}>{group.group}</h4>
                                 )}
-                                <ul style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                                <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                     {group.items.map((item, ii) => (
                                         <Link
                                             key={ii}
@@ -292,12 +292,12 @@ function DesktopNavItem({ title, items, key, isOpen, onToggle }) {
                                             style={{
                                                 display: 'flex',
                                                 alignItems: 'center',
-                                                gap: '12px',
-                                                padding: '10px 14px',
-                                                borderRadius: '12px',
+                                                gap: '10px',
+                                                padding: '8px 12px',
+                                                borderRadius: '10px',
                                                 color: '#fff',
                                                 textDecoration: 'none',
-                                                fontSize: '14px',
+                                                fontSize: '13px',
                                                 transition: 'background 0.2s',
                                             }}
                                             onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)' }}
@@ -305,8 +305,8 @@ function DesktopNavItem({ title, items, key, isOpen, onToggle }) {
                                         >
                                             {item.icon}
                                             <div>
-                                                <div style={{ fontWeight: '700', fontSize: '14px', marginBottom: '2px' }}>{item.title}</div>
-                                                {item.desc && <div style={{ fontSize: '12px', color: '#888' }}>{item.desc}</div>}
+                                                <div style={{ fontWeight: '700', fontSize: '13px', marginBottom: '2px' }}>{item.title}</div>
+                                                {item.desc && <div style={{ fontSize: '11px', color: '#888' }}>{item.desc}</div>}
                                             </div>
                                         </Link>
                                     ))}
@@ -324,7 +324,7 @@ function MobileMenuSection({ title, groups }) {
     const [open, setOpen] = useState(false)
 
     return (
-        <div style={{ marginBottom: '24px' }}>
+        <div style={{ marginBottom: '20px' }}>
             <button
                 onClick={() => setOpen(!open)}
                 style={{
@@ -332,8 +332,8 @@ function MobileMenuSection({ title, groups }) {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     width: '100%',
-                    padding: '16px 0',
-                    fontSize: '1.1rem',
+                    padding: '14px 0',
+                    fontSize: '1rem',
                     fontWeight: '700',
                     color: '#fff',
                     background: 'none',
@@ -342,11 +342,11 @@ function MobileMenuSection({ title, groups }) {
                 }}
             >
                 {title}
-                <ChevronDown size={16} style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+                <ChevronDown size={14} style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }} />
             </button>
 
             {open && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {groups.map((group, gi) => (
                         <div key={gi}>
                             {group.group && (
@@ -354,7 +354,7 @@ function MobileMenuSection({ title, groups }) {
                                     fontSize: '10px',
                                     color: '#888',
                                     letterSpacing: '1.5px',
-                                    marginBottom: '10px',
+                                    marginBottom: '8px',
                                     textTransform: 'uppercase',
                                     paddingLeft: '4px',
                                 }}>{group.group}</div>
@@ -371,7 +371,7 @@ function MobileMenuSection({ title, groups }) {
                                         borderRadius: '12px',
                                         color: '#ccc',
                                         textDecoration: 'none',
-                                        fontSize: '0.95rem',
+                                        fontSize: '0.9rem',
                                         transition: 'all 0.2s',
                                     }}
                                     onMouseEnter={(e) => {
@@ -384,8 +384,8 @@ function MobileMenuSection({ title, groups }) {
                                     }}
                                 >
                                     {item.icon}
-                                    <span>{item.title}</span>
-                                    {item.desc && <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#666' }}>{item.desc}</span>}
+                                    <span style={{ flex: 1 }}>{item.title}</span>
+                                    {item.desc && <span style={{ fontSize: '11px', color: '#666' }}>{item.desc}</span>}
                                 </Link>
                             ))}
                         </div>

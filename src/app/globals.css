@@ -44,7 +44,7 @@ button {
 }
 
 .section-padding {
-  padding: 100px 20px;
+  padding: 70px 20px;
 }
 
 .container {
@@ -124,90 +124,21 @@ button {
   transform: translateY(-4px);
 }
 
-/* Mobile navbar overlay */
-.mobile-nav-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: rgba(2, 2, 2, 0.98);
-  backdrop-filter: blur(24px);
-  display: flex;
-  flex-direction: column;
-}
-
-.mobile-nav-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.mobile-nav-list {
-  flex: 1;
-  padding: 24px;
-  overflow-y: auto;
-}
-
-.mobile-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #fff;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  transition: color 0.2s;
-}
-
-.mobile-nav-item:hover {
-  color: var(--primary);
-}
-
-.mobile-nav-sub {
-  padding-left: 20px;
-  margin-top: 8px;
-  border-top: 1px solid rgba(255,255,255,0.03);
-  padding-top: 8px;
-}
-
-.mobile-nav-sub-item {
-  display: block;
-  padding: 10px 0;
-  font-size: 0.95rem;
-  color: #888;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.mobile-nav-sub-item:hover {
-  color: var(--primary);
-}
-
-.mobile-nav-actions {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border-top: 1px solid var(--border);
-}
-
-/* Hamburger */
+/* Hamburger - always visible on mobile, hidden on desktop */
 .hamburger {
   display: none;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
+  padding: 6px;
   z-index: 10010;
 }
 
 .hamburger span {
   display: block;
-  width: 24px;
+  width: 22px;
   height: 2px;
   background: #fff;
   border-radius: 2px;
@@ -216,9 +147,48 @@ button {
 
 @media (max-width: 900px) {
   .hamburger {
-    display: flex;
+    display: flex !important;
   }
   .desktop-nav, .header-actions {
     display: none !important;
+  }
+
+  /* Reduce spacing on mobile */
+  .section-padding {
+    padding: 50px 16px;
+  }
+
+  h1 {
+    font-size: 2.2rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 1.8rem !important;
+    line-height: 1.3 !important;
+  }
+
+  h3 {
+    font-size: 1.3rem !important;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Mobile navbar overlay adjustments */
+  .mobile-nav-list {
+    padding: 16px;
+  }
+
+  .mobile-nav-item, .mobile-nav-sub-item {
+    font-size: 0.95rem;
+    padding: 14px 0;
   }
 }
