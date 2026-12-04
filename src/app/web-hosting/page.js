@@ -1,56 +1,108 @@
 'use client'
 
+import { motion } from 'framer-motion'
+import { CheckCircle2, ChevronRight, Cpu, Zap, Shield, Globe, Terminal, HardDrive } from 'lucide-react'
 import Link from 'next/link'
-import { Globe, Lock, Terminal, HardDrive } from 'lucide-react'
+import { useCurrency } from '@/context/CurrencyContext'
 
-export default function WebHostingPage() {
+export default function VPSPage() {
+    const { formatPrice, currencyRates, currency } = useCurrency()
+
     return (
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '100px 20px', width: '100%' }}>
-            <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-                <h1 style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '12px', letterSpacing: '-1px' }}>
-                    cPanel <span style={{ color: '#007bff' }}>Web Hosting</span>
-                </h1>
-                <p style={{ color: '#a0a0b0', fontSize: '1.1rem' }}>
-                    Fast web hosting with free SSL and AutoSSL.
-                </p>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '50px' }}>
+                <div>
+                    <h1 style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '12px', letterSpacing: '-1px' }}>
+                        Cloud <span style={{ color: '#007bff' }}>VPS</span>
+                    </h1>
+                    <p style={{ color: '#a0a0b0', fontSize: '1.1rem' }}>
+                        Instantly deploy high-performance KVM instances.
+                    </p>
+                </div>
+                <Link href="https://store.royalweb.in/index.php?rp=/store/intel-performance-vps-hosting" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '12px 28px' }}>
+                    Order Now <ChevronRight size={18} />
+                </Link>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '60px' }}>
-                <FeatureCard icon={<Globe size={32} color="#007bff" />} title="cPanel Included" desc="Effortless website management." />
-                <FeatureCard icon={<Lock size={32} color="#00b67a" />} title="Free SSL" desc="AutoSSL Let's Encrypt." />
-                <FeatureCard icon={<Terminal size={32} color="#5d2df5" />} title="One-Click Installs" desc="WordPress and more." />
-                <FeatureCard icon={<HardDrive size={32} color="#3d37f5" />} title="NVMe Storage" desc="Fast website performance." />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '60px' }}>
+                <VPSFeature icon={<Zap size={24} />} title="Instant Setup" desc="Deploy in under 60 seconds." />
+                <VPSFeature icon={<HardDrive size={24} />} title="NVMe Storage" desc="Pure performance SSDs." />
+                <VPSFeature icon={<Shield size={24} />} title="DDoS Shield" desc="Advanced traffic filtering." />
+                <VPSFeature icon={<Globe size={24} />} title="Global Edge" desc="Low latency routing." />
             </div>
 
-            <div style={{
-                background: 'rgba(255,255,255,0.02)',
-                borderRadius: '30px',
-                border: '1px solid rgba(255,255,255,0.05)',
-                padding: '60px',
-                textAlign: 'center',
-            }}>
-                <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '20px' }}>
-                    Start Your <span style={{ color: '#007bff' }}>Website</span>
-                </h2>
-                <p style={{ color: '#a0a0b0', marginBottom: '30px', maxWidth: '500px', margin: '0 auto' }}>
-                    Get online in minutes with cPanel hosting.
-                </p>
-                <a href="https://store.royalweb.in/" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '16px 40px', fontSize: '1.1rem' }}>
-                    Order Web Hosting
-                </a>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '60px' }}>
+                {[
+                    { plan: 'Starter', price: 300, popular: false, specs: '2 vCPU · 4 GB RAM', features: ['40 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
+                    { plan: 'Standard', price: 550, popular: true, specs: '4 vCPU · 16 GB RAM', features: ['100 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
+                    { plan: 'Pro', price: 950, popular: false, specs: '8 vCPU · 32 GB RAM', features: ['200 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
+                    { plan: 'Enterprise', price: 1400, popular: false, specs: '8 vCPU · 64 GB RAM', features: ['250 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
+                ].map((p, idx) => (
+                    <VPSCard key={idx} p={p} formatPrice={formatPrice} currencyRates={currencyRates} currency={currency} />
+                ))}
             </div>
         </div>
     )
 }
 
-function FeatureCard({ icon, title, desc }) {
+function VPSFeature({ icon, title, desc }) {
     return (
-        <div style={{ padding: '32px', background: 'rgba(255,255,255,0.02)', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ color: '#007bff', width: '48px', height: '48px', background: 'rgba(0,123,255,0.1)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {icon}
-            </div>
-            <h3 style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff' }}>{title}</h3>
-            <p style={{ color: '#a0a0b0', fontSize: '0.95rem', lineHeight: 1.6 }}>{desc}</p>
+        <div style={{ padding: '28px', background: 'rgba(255,255,255,0.02)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <div style={{ color: '#007bff', marginBottom: '12px' }}>{icon}</div>
+            <h4 style={{ fontWeight: '800', color: '#fff', marginBottom: '8px' }}>{title}</h4>
+            <p style={{ fontSize: '0.9rem', color: '#888' }}>{desc}</p>
         </div>
+    )
+}
+
+function VPSCard({ p, formatPrice, currencyRates, currency }) {
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            style={{
+                padding: '40px 32px',
+                borderRadius: '28px',
+                background: p.popular ? 'linear-gradient(135deg, rgba(0,123,255,0.2) 0%, rgba(0,0,0,0.3) 100%)' : 'rgba(255,255,255,0.02)',
+                border: p.popular ? '1px solid rgba(0,123,255,0.3)' : '1px solid rgba(255,255,255,0.05)',
+                position: 'relative',
+                display: 'flex',
+                flexDirection: 'column',
+            }}
+        >
+            {p.popular && (
+                <div style={{
+                    position: 'absolute',
+                    top: '16px',
+                    right: '16px',
+                    background: '#007bff',
+                    color: '#fff',
+                    fontSize: '10px',
+                    fontWeight: '800',
+                    padding: '4px 10px',
+                    borderRadius: '50px',
+                }}>
+                    POPULAR
+                </div>
+            )}
+            <h3 style={{ fontSize: '1.4rem', fontWeight: '800', marginBottom: '10px' }}>{p.plan}</h3>
+            <div style={{ fontSize: '2.4rem', fontWeight: '900', color: '#fff', marginBottom: '4px' }}>
+                {formatPrice(p.price)}
+                <span style={{ fontSize: '1rem', color: '#a0a0b0', fontWeight: '500' }}>{currencyRates[currency]?.suffix || '/mo'}</span>
+            </div>
+            <div style={{ fontSize: '0.85rem', color: '#888', marginBottom: '24px' }}>{p.specs}</div>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', flex: 1 }}>
+                {p.features.map((f, i) => (
+                    <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#c0c0c0', fontSize: '0.9rem' }}>
+                        <CheckCircle2 size={14} color="#007bff" />
+                        {f}
+                    </li>
+                ))}
+            </ul>
+            <a href="https://store.royalweb.in/index.php?rp=/store/intel-performance-vps-hosting" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px' }}>
+                Get Started <ChevronRight size={18} />
+            </a>
+        </motion.div>
     )
 }

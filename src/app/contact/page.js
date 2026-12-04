@@ -15,12 +15,50 @@ export default function ContactPage() {
                 </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '60px' }}>
+            {/* Contact Image */}
+            <div style={{ maxWidth: '1200px', margin: '0 auto 80px', position: 'relative', overflow: 'hidden' }}>
+                <div style={{
+                    position: 'relative',
+                    width: '100%',
+                    height: '300px',
+                    background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%)',
+                    borderRadius: '30px',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                    overflow: 'hidden',
+                }}>
+                    <img
+                        src="/images/support.png"
+                        alt="Support"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }}
+                        onError={(e) => { e.target.src = '/images/vps12.png' }}
+                    />
+                    <div style={{
+                        position: 'absolute',
+                        bottom: '30px',
+                        left: '30px',
+                        background: 'rgba(0, 0, 0, 0.6)',
+                        padding: '20px 30px',
+                        borderRadius: '16px',
+                        backdropFilter: 'blur(4px)',
+                    }}>
+                        <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+                            Get in Touch
+                        </div>
+                        <div style={{ fontSize: '1.5rem', fontWeight: '900', color: '#fff' }}>
+                            Support Center
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Contact Cards */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '80px' }}>
                 <ContactCard icon={<MessagesSquare size={32} color="#007bff" />} title="Live Chat" desc="Instant help from our team, 24/7." action={<Link href="/contact" className="btn-secondary" style={{ padding: '10px 20px', fontSize: '0.9rem' }}>Start Chat</Link>} />
                 <ContactCard icon={<Ticket size={32} color="#007bff" />} title="Submit Ticket" desc="Detailed technical support for complex issues." action={<a href="https://store.royalweb.in/contact.php" target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: '10px 20px', fontSize: '0.9rem' }}>Open Ticket</a>} />
                 <ContactCard icon={<DiscordIcon size={32} color="#5865F2" />} title="Discord Community" desc="Join our community for support and announcements." action={<a href="https://discord.gg/j6CZhqgHRy" target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: '10px 20px', fontSize: '0.9rem' }}>Join Discord</a>} />
             </div>
 
+            {/* Billing CTA */}
             <div style={{
                 background: 'rgba(255,255,255,0.02)',
                 borderRadius: '30px',

@@ -18,6 +18,42 @@ export default function GTA5Page() {
                 </p>
             </div>
 
+            {/* GTA5 Image */}
+            <div style={{ maxWidth: '1200px', margin: '0 auto 80px', position: 'relative', overflow: 'hidden' }}>
+                <div style={{
+                    position: 'relative',
+                    width: '100%',
+                    height: '300px',
+                    background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%)',
+                    borderRadius: '30px',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                    overflow: 'hidden',
+                }}>
+                    <img
+                        src="/images/gta5.png"
+                        alt="GTA V Hosting"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }}
+                        onError={(e) => { e.target.src = '/images/vps12.png' }}
+                    />
+                    <div style={{
+                        position: 'absolute',
+                        bottom: '30px',
+                        left: '30px',
+                        background: 'rgba(0, 0, 0, 0.6)',
+                        padding: '20px 30px',
+                        borderRadius: '16px',
+                        backdropFilter: 'blur(4px)',
+                    }}>
+                        <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+                            Game Hosting
+                        </div>
+                        <div style={{ fontSize: '1.5rem', fontWeight: '900', color: '#fff' }}>
+                            GTA V / FiveM
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
                 {[
                     { plan: 'Starter', price: 140, popular: false, specs: '4 GB RAM · 120% CPU', features: ['10 GB SSD', '1 Slot', '1 Port'] },

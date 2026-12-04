@@ -15,7 +15,43 @@ export default function DDoSProtectionPage() {
                 </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '60px' }}>
+            {/* DDoS Image */}
+            <div style={{ maxWidth: '1200px', margin: '0 auto 80px', position: 'relative', overflow: 'hidden' }}>
+                <div style={{
+                    position: 'relative',
+                    width: '100%',
+                    height: '300px',
+                    background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%)',
+                    borderRadius: '30px',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                    overflow: 'hidden',
+                }}>
+                    <img
+                        src="/images/shield.png"
+                        alt="DDoS Protection"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }}
+                        onError={(e) => { e.target.src = '/images/vps12.png' }}
+                    />
+                    <div style={{
+                        position: 'absolute',
+                        bottom: '30px',
+                        left: '30px',
+                        background: 'rgba(0, 0, 0, 0.6)',
+                        padding: '20px 30px',
+                        borderRadius: '16px',
+                        backdropFilter: 'blur(4px)',
+                    }}>
+                        <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+                            Network Security
+                        </div>
+                        <div style={{ fontSize: '1.5rem', fontWeight: '900', color: '#fff' }}>
+                            DDoS Protection
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '80px' }}>
                 <FeatureCard icon={<Shield size={32} color="#007bff" />} title="Multi-Tbps Mitigation" desc="Absorb attacks of any size." />
                 <FeatureCard icon={<Zap size={32} color="#5d2df5" />} title="Instant Detection" desc="AI-powered traffic analysis." />
                 <FeatureCard icon={<Globe size={32} color="#3d37f5" />} title="Global Scrubbing" desc="Edge scrubbing worldwide." />
