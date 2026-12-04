@@ -470,10 +470,13 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Features Grid - Compact */}
+            {/* Features Grid with Images */}
             <section style={{ padding: '70px 16px', background: 'rgba(255,255,255,0.02)' }}>
                 <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
                     <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                        <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
+                            Why Royal Tech?
+                        </div>
                         <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '12px' }}>
                             Why <span style={{ color: '#007bff' }}>Royal Tech</span>?
                         </h2>
@@ -481,14 +484,59 @@ export default function Home() {
                             Everything you need to launch and scale your online presence.
                         </p>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
-                        {features.map((f) => (
-                            <div key={f.title} className="glass-card" style={{ padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                                <div style={{ width: '44px', height: '44px', background: 'rgba(0, 123, 255, 0.1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+                        {features.map((f, idx) => (
+                            <div key={f.title} className="glass-card" style={{ padding: '30px 24px', display: 'flex', flexDirection: 'column', gap: '18px', alignItems: 'center', textAlign: 'center' }}>
+                                <div style={{ width: '60px', height: '60px', background: 'rgba(0, 123, 255, 0.1)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '10px' }}>
                                     {f.icon}
                                 </div>
-                                <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#fff' }}>{f.title}</h3>
-                                <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6 }}>{f.desc}</p>
+                                <h3 style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff', margin: 0 }}>{f.title}</h3>
+                                <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Features Background Images */}
+            <section style={{ padding: '40px 16px 80px', position: 'relative', overflow: 'hidden' }}>
+                <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
+                    <img
+                        src="/images/background/space.webp"
+                        alt="Background"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.15 }}
+                    />
+                </div>
+                <div style={{ position: 'relative', zIndex: 10, maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 16px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+                        <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
+                            Our Infrastructure
+                        </div>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '12px' }}>
+                            State-of-the-Art <span style={{ color: '#007bff' }}>Datacenters</span>
+                        </h2>
+                        <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '600px', margin: '0 auto' }}>
+                            Our servers are housed in tier-3 datacenters across USA, India, and Singapore with redundant power and cooling.
+                        </p>
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+                        {[
+                            { title: 'USA Datacenter', desc: '34.31.169.2 · Tier-3 · DDoS Protected', img: '/images/background/nebula.webp' },
+                            { title: 'India Datacenter', desc: '138.252.100.1 · Tier-3 · Low Latency', img: '/images/background/galactic-oddsey.webp' },
+                            { title: 'Singapore Datacenter', desc: '51.79.177.117 · Tier-3 · Asia Pacific', img: '/images/background/nebula.webp' },
+                        ].map((item, idx) => (
+                            <div key={item.title} className="glass-card" style={{ padding: '30px 24px', position: 'relative', overflow: 'hidden' }}>
+                                <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0.1, zIndex: 0 }}>
+                                    <img
+                                        src={item.img}
+                                        alt={item.title}
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                </div>
+                                <div style={{ position: 'relative', zIndex: 10 }}>
+                                    <h3 style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff', marginBottom: '10px' }}>{item.title}</h3>
+                                    <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -498,33 +546,69 @@ export default function Home() {
             {/* Logo Slider */}
             <LogoSlider />
 
-            {/* CTA Section - Compact */}
+            {/* CTA Section */}
             <section style={{ padding: '70px 16px' }}>
-                <div style={{
-                    maxWidth: '1200px',
-                    margin: '0 auto',
-                    background: 'linear-gradient(135deg, #007bff 0%, #5d2df5 100%)',
-                    borderRadius: '28px',
-                    padding: '60px 40px',
-                    textAlign: 'center',
-                    position: 'relative',
-                    overflow: 'hidden',
-                }}>
-                    <div style={{ position: 'absolute', top: '-40%', right: '-8%', width: '300px', height: '300px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%', filter: 'blur(60px)', zIndex: 0 }} />
-                    <div style={{ position: 'relative', zIndex: 10 }}>
-                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', color: '#fff', marginBottom: '16px' }}>
-                            Ready to <span style={{ color: '#fff' }}>Launch?</span>
-                        </h2>
-                        <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.95rem', marginBottom: '28px', maxWidth: '500px', margin: '0 auto 28px' }}>
-                            Join thousands of developers and gamers who trust Royal Tech Development for their infrastructure.
-                        </p>
-                        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                            <Link href="/vps" className="btn-secondary" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', padding: '10px 24px' }}>
-                                Start Free Trial
-                            </Link>
-                            <Link href="/contact" className="btn-primary" style={{ padding: '10px 24px', background: '#fff', color: '#007bff', boxShadow: 'none', fontWeight: '700' }}>
-                                Contact Sales
-                            </Link>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 16px' }}>
+                    <div style={{
+                        background: 'linear-gradient(135deg, #007bff 0%, #5d2df5 100%)',
+                        borderRadius: '28px',
+                        padding: '60px 40px',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '50px',
+                        flexWrap: 'wrap',
+                    }}>
+                        <div style={{ position: 'relative', zIndex: 10, flex: 1, minWidth: '280px' }}>
+                            <h2 style={{ fontSize: '2.2rem', fontWeight: '900', color: '#fff', marginBottom: '16px' }}>
+                                Ready to <span style={{ color: '#fff' }}>Launch?</span>
+                            </h2>
+                            <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.95rem', marginBottom: '28px', maxWidth: '500px' }}>
+                                Join thousands of developers and gamers who trust Royal Tech Development for their infrastructure.
+                            </p>
+                            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                                <Link href="/vps" className="btn-secondary" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', padding: '10px 24px' }}>
+                                    Start Free Trial
+                                </Link>
+                                <Link href="/contact" className="btn-primary" style={{ padding: '10px 24px', background: '#fff', color: '#007bff', boxShadow: 'none', fontWeight: '700' }}>
+                                    Contact Sales
+                                </Link>
+                            </div>
+                        </div>
+                        <div style={{ flex: 0, minWidth: '300px', maxWidth: '450px', display: 'flex', justifyContent: 'center' }}>
+                            <div style={{
+                                position: 'relative',
+                                width: '100%',
+                                maxWidth: '400px',
+                                height: '350px',
+                                background: 'rgba(255,255,255,0.1)',
+                                borderRadius: '28px',
+                                overflow: 'hidden',
+                                boxShadow: '0 30px 60px -20px rgba(0, 0, 0, 0.5)',
+                            }}>
+                                <img
+                                    src="/images/vps12.png"
+                                    alt="Launch Server"
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8, display: 'block' }}
+                                />
+                                <div style={{
+                                    position: 'absolute',
+                                    bottom: '20px',
+                                    left: '20px',
+                                    background: 'rgba(0, 0, 0, 0.6)',
+                                    borderRadius: '12px',
+                                    padding: '12px 16px',
+                                    backdropFilter: 'blur(4px)',
+                                }}>
+                                    <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#888', marginBottom: '4px' }}>
+                                        Deploy Now
+                                    </div>
+                                    <div style={{ fontSize: '1.1rem', fontWeight: '800', color: '#fff' }}>
+                                        Get Started
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
