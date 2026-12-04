@@ -99,27 +99,6 @@ export default function Footer() {
                             { label: 'Branding', href: '/legal/branding', icon: <Terminal size={16} /> },
                         ]} />
                     </div>
-
-                    <div style={{ flex: '1 1 260px', maxWidth: '280px' }}>
-                        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '20px', padding: '24px', marginBottom: '24px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                                <Clock size={18} color="#007bff" />
-                                <span style={{ color: '#fff', fontSize: '0.9rem' }}>24/7 Support</span>
-                            </div>
-                            <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
-                                Tickets, live chat, and Discord support around the clock.
-                            </p>
-                        </div>
-                        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '20px', padding: '24px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                                <Wifi size={18} color="#007bff" />
-                                <span style={{ color: '#fff', fontSize: '0.9rem' }}>99.99% Uptime</span>
-                            </div>
-                            <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
-                                Enterprise-grade network with guaranteed availability.
-                            </p>
-                        </div>
-                    </div>
                 </div>
 
                 {/* Bottom Section: Copyright + Currency */}

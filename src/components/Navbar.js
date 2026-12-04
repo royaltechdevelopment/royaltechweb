@@ -207,25 +207,7 @@ export default function Navbar() {
                         </button>
                     </div>
 
-                    <div className="mobile-nav-list" style={{ flex: 1, padding: '24px', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
-                        <MobileMenuSection title="Products" groups={[
-                            { group: 'COMPUTE HOSTING', items: MEGA_ITEMS.compute },
-                            { group: 'GAME HOSTING', items: MEGA_ITEMS.gaming },
-                        ]} />
-                        <MobileMenuSection title="Company" groups={[{ group: '', items: MEGA_ITEMS.company }]} />
-                        <MobileMenuSection title="Legal" groups={[{ group: '', items: MEGA_ITEMS.legal }]} />
-                    </div>
-
-                    <div className="mobile-nav-actions" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', borderTop: '1px solid rgba(255,255,255,0.08)' }} onClick={(e) => e.stopPropagation()}>
-                        <a href="https://store.royalweb.in/" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '0.95rem' }}>
-                            Log In / Sign Up
-                        </a>
-                        <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '8px' }}>
-                            <a href="https://discord.gg/j6CZhqgHRy" target="_blank" rel="noopener noreferrer" style={{ color: '#5865F2', fontSize: '0.9rem' }}>Discord</a>
-                            <span style={{ color: '#666', fontSize: '12px' }}>/</span>
-                            <a href="/contact" style={{ color: '#888', fontSize: '0.9rem' }}>Contact</a>
-                        </div>
-                    </div>
+                    {/* Mobile nav shows only Logo - no menu items */}
                 </div>
             )}
         </>
