@@ -222,6 +222,7 @@ export default function Navbar() {
                     </div>
 
                     <div className="mobile-nav-actions" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', borderTop: '1px solid rgba(255,255,255,0.08)' }} onClick={(e) => e.stopPropagation()}>
+                        <CurrencySelector />
                         <a href="https://store.royalweb.in/" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '0.95rem' }}>
                             Log In / Sign Up
                         </a>
@@ -273,7 +274,6 @@ export default function Navbar() {
                             <Mail size={18} />
                             Contact Support
                         </a>
-                        <CurrencySelector />
                     </div>
                 </div>
             )}
