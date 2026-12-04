@@ -149,7 +149,7 @@ button {
   .hamburger {
     display: flex !important;
   }
-  .desktop-nav, .header-actions {
+  .nav-menu-links, .header-actions {
     display: none !important;
   }
 

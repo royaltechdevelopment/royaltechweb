@@ -100,7 +100,7 @@ export default function Navbar() {
                     </Link>
 
                     {/* Desktop Menu Links (hidden on mobile) */}
-                    <div style={{ display: 'flex', gap: '28px', flex: 1, justifyContent: 'center' }}>
+                    <div className="nav-menu-links" style={{ display: 'flex', gap: '28px', flex: 1, justifyContent: 'center' }}>
                         <DesktopNavItem
                             title="Products"
                             items={[
@@ -128,7 +128,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Actions */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <a
                             href="https://store.royalweb.in/"
                             target="_blank"
