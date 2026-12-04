@@ -166,16 +166,15 @@ export default function Navbar() {
                 </div>
             </nav>
 
-            {/* Mobile Hamburger - Right side, vertically centered */}
+            {/* Mobile Hamburger - Top Right */}
             <button
                 className="hamburger"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Toggle menu"
                 style={{
                     position: 'fixed',
-                    top: '50%',
+                    top: '20px',
                     right: '20px',
-                    transform: 'translateY(-50%)',
                     zIndex: 10010,
                     display: 'none',
                     background: 'none',
