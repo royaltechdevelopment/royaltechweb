@@ -7,6 +7,7 @@ import {
     Activity, Gamepad, Info, Phone, FileText, Lock, RotateCcw, AlertTriangle,
     ChevronDown, MessagesSquare, Mail
 } from 'lucide-react'
+import { useCurrency, currencyRates } from '@/context/CurrencyContext'
 
 const MEGA_ITEMS = {
     compute: [
@@ -162,6 +163,7 @@ export default function Navbar() {
                         >
                             Sign Up
                         </a>
+                        <CurrencySelector />
                     </div>
                 </div>
             </nav>
@@ -435,6 +437,78 @@ function MobileMenuSection({ title, groups }) {
                                 </Link>
                             ))}
                         </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}
+
+function CurrencySelector() {
+    const { currency, setCurrency } = useCurrency()
+    const [open, setOpen] = useState(false)
+
+    return (
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <button
+                onClick={() => setOpen(!open)}
+                style={{
+                    background: open ? 'rgba(255,255,255,0.05)' : 'transparent',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    borderRadius: '50px',
+                    padding: '7px 14px',
+                    color: '#fff',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    cursor: 'pointer',
+                    transition: 'background 0.3s',
+                }}
+            >
+                <Globe size={14} color="#888" />
+                <span>{currency}</span>
+                <ChevronDown size={12} style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+            </button>
+
+            {open && (
+                <div style={{
+                    position: 'absolute',
+                    bottom: 'calc(100% + 8px)',
+                    right: 0,
+                    background: '#111',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    borderRadius: '12px',
+                    padding: '8px',
+                    minWidth: '120px',
+                    zIndex: 1000,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '4px',
+                }}>
+                    {Object.keys(currencyRates).map((curr) => (
+                        <button
+                            key={curr}
+                            onClick={() => { setCurrency(curr); setOpen(false) }}
+                            style={{
+                                background: currency === curr ? 'rgba(255,255,255,0.1)' : 'transparent',
+                                border: 'none',
+                                padding: '8px 12px',
+                                borderRadius: '8px',
+                                color: currency === curr ? '#fff' : '#888',
+                                fontSize: '0.9rem',
+                                cursor: 'pointer',
+                                textAlign: 'left',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '10px',
+                                transition: 'all 0.2s',
+                            }}
+                        >
+                            <span style={{ fontWeight: 'bold' }}>{currencyRates[curr].symbol}</span>
+                            {curr}
+                        </button>
                     ))}
                 </div>
             )}
