@@ -56,18 +56,9 @@ export default function Home() {
             subtitle: 'Instant Deploy KVM Instances',
             icon: <Cpu size={40} color="#007bff" />,
             badge: 'Most Popular',
-            desc: 'Deploy high-performance KVM VPS in seconds. NVMe storage, unmetered bandwidth, and DDoS protection included.',
-            price: '₹300',
-            priceDesc: '/mo',
-            features: [
-                'Intel Xeon Processors',
-                'DDR4 ECC Memory',
-                'NVMe SSD Storage',
-                '1 Gbps Uplink',
-                'DDoS Mitigation',
-                'Full Root Access',
-            ],
-            cta: 'Order VPS',
+            desc: 'Instantly deploy high-performance KVM instances. Optimized for development, enterprise workloads, and heavy-duty gaming applications with NVMe storage and unmetered bandwidth.',
+            image: '/images/vps12.png',
+            cta: 'View VPS Plans',
             href: '/vps',
         },
         {
@@ -76,18 +67,9 @@ export default function Home() {
             subtitle: 'Lag-Free Game Servers',
             icon: <Gamepad2 size={40} color="#007bff" />,
             badge: '20 TPS',
-            desc: 'Minecraft, Rust, FiveM, and more. Optimized for gamers with ultra-low latency and one-click modpack installation.',
-            price: '₹140',
-            priceDesc: '/mo',
-            features: [
-                '20 TPS Performance',
-                'DDoS Protection',
-                'Pterodactyl Panel',
-                'One-Click Modpacks',
-                'Instant Setup',
-                '24/7 Support',
-            ],
-            cta: 'Order Game Server',
+            desc: 'Minecraft, Rust, FiveM, and more. Optimized for gamers with ultra-low latency and one-click modpack installation. Powered by premium hardware.',
+            image: '/images/vps12.png',
+            cta: 'View Game Plans',
             href: '/game-hosting',
         },
         {
@@ -96,19 +78,10 @@ export default function Home() {
             subtitle: 'Bare Metal Power',
             icon: <Server size={40} color="#007bff" />,
             badge: 'Enterprise',
-            desc: 'Full bare metal servers for demanding workloads. Complete hardware isolation and enterprise-grade network.',
-            price: 'Custom',
-            priceDesc: 'pricing',
-            features: [
-                'Bare Metal Hardware',
-                'No Virtualization',
-                'Full Root Access',
-                'Custom ISO',
-                'Enterprise Network',
-                '24/7 Monitoring',
-            ],
-            cta: 'Contact Sales',
-            href: '/contact',
+            desc: 'Full bare metal servers for demanding workloads. Complete hardware isolation, enterprise-grade network, and full root access.',
+            image: '/images/vps12.png',
+            cta: 'View Dedicated Plans',
+            href: '/dedicated-servers',
         },
     ]
 
@@ -277,56 +250,115 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Our Services - Description + Image + Button */}
+            {/* Our Services - Tabs with Description + Image + Button */}
             <section style={{ padding: '80px 16px 40px', position: 'relative', zIndex: 10 }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '50px', alignItems: 'center' }}>
-                    <div style={{ textAlign: 'center', maxWidth: '700px' }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '32px' }}>
                         <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
                             Our Services
                         </div>
-                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '16px', letterSpacing: '-1px' }}>
-                            Choose the perfect solution for your project
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '8px', letterSpacing: '-1px' }}>
+                            Our <span style={{ color: '#007bff' }}>Services</span>
                         </h2>
-                        <p style={{ color: '#a0a0b0', fontSize: '1rem', lineHeight: 1.8, marginBottom: '30px' }}>
-                            Royal Tech Development offers premium cloud compute, dedicated servers, game hosting, and DDoS protection — built for developers, gamers, and businesses who demand performance, reliability, and enterprise-grade security.
+                        <p style={{ color: '#a0a0b0', fontSize: '0.95rem' }}>
+                            Choose the perfect solution for your project
                         </p>
-                        <Link href="/vps" className="btn-primary" style={{ padding: '14px 36px', fontSize: '1rem' }}>
-                            View All Plans <ChevronRight size={18} />
-                        </Link>
                     </div>
 
-                    <div style={{ width: '100%', maxWidth: '550px', display: 'flex', justifyContent: 'center' }}>
-                        <div style={{
-                            position: 'relative',
-                            width: '100%',
-                            height: '340px',
-                            background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%)',
-                            borderRadius: '28px',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                            overflow: 'hidden',
-                            boxShadow: '0 30px 60px -20px rgba(0, 0, 0, 0.5)',
-                        }}>
-                            <img
-                                src="/images/vps12.png"
-                                alt="Server Infrastructure"
-                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, display: 'block' }}
-                            />
-                            <div style={{
-                                position: 'absolute',
-                                bottom: '20px',
-                                left: '20px',
-                                right: '20px',
-                                background: 'rgba(0, 0, 0, 0.55)',
-                                backdropFilter: 'blur(10px)',
-                                border: '1px solid rgba(255,255,255,0.08)',
-                                borderRadius: '16px',
-                                padding: '20px',
-                            }}>
-                                <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
-                                    Premium Network
+                    <div style={{ display: 'flex', gap: '6px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '4px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                        {services.map((s) => (
+                            <button
+                                key={s.key}
+                                onClick={() => setActiveTab(s.key)}
+                                style={{
+                                    padding: '8px 20px',
+                                    borderRadius: '12px',
+                                    background: activeTab === s.key ? '#007bff' : 'transparent',
+                                    color: activeTab === s.key ? '#fff' : '#888',
+                                    fontSize: '0.9rem',
+                                    fontWeight: '600',
+                                    transition: 'all 0.2s',
+                                    border: 'none',
+                                    cursor: 'pointer',
+                                    whiteSpace: 'nowrap',
+                                }}
+                            >
+                                {s.title}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div style={{
+                        background: 'rgba(15, 15, 20, 0.4)',
+                        border: '1px solid rgba(255,255,255,0.05)',
+                        borderRadius: '24px',
+                        padding: '40px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '40px',
+                        alignItems: 'center',
+                    }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'center', textAlign: 'center' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+                                <div style={{
+                                    background: 'rgba(0, 123, 255, 0.1)',
+                                    width: '44px',
+                                    height: '44px',
+                                    borderRadius: '12px',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                }}>
+                                    {services.find(s => s.key === activeTab)?.icon}
                                 </div>
-                                <div style={{ fontSize: '1.4rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                                    99.99% Uptime
+                                <span style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', padding: '3px 10px', borderRadius: '50px', fontSize: '10px', fontWeight: '800' }}>
+                                    {services.find(s => s.key === activeTab)?.badge}
+                                </span>
+                            </div>
+                            <h2 style={{ fontSize: '1.9rem', fontWeight: '900', marginBottom: '14px', lineHeight: 1.25 }}>
+                                {services.find(s => s.key === activeTab)?.title}
+                            </h2>
+                            <p style={{ color: '#a0a0b0', fontSize: '0.95rem', marginBottom: '20px', lineHeight: 1.7, maxWidth: '600px' }}>
+                                {services.find(s => s.key === activeTab)?.desc}
+                            </p>
+                            <Link href={services.find(s => s.key === activeTab)?.href} className="btn-primary" style={{ padding: '12px 32px', fontSize: '0.95rem' }}>
+                                {services.find(s => s.key === activeTab)?.cta} <ChevronRight size={18} />
+                            </Link>
+                        </div>
+
+                        <div style={{ width: '100%', maxWidth: '550px', display: 'flex', justifyContent: 'center' }}>
+                            <div style={{
+                                position: 'relative',
+                                width: '100%',
+                                height: '340px',
+                                background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%)',
+                                borderRadius: '28px',
+                                border: '1px solid rgba(255,255,255,0.08)',
+                                overflow: 'hidden',
+                                boxShadow: '0 30px 60px -20px rgba(0, 0, 0, 0.5)',
+                            }}>
+                                <img
+                                    src={services.find(s => s.key === activeTab)?.image}
+                                    alt={services.find(s => s.key === activeTab)?.title}
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, display: 'block' }}
+                                />
+                                <div style={{
+                                    position: 'absolute',
+                                    bottom: '20px',
+                                    left: '20px',
+                                    right: '20px',
+                                    background: 'rgba(0, 0, 0, 0.55)',
+                                    backdropFilter: 'blur(10px)',
+                                    border: '1px solid rgba(255,255,255,0.08)',
+                                    borderRadius: '16px',
+                                    padding: '20px',
+                                }}>
+                                    <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+                                        Premium Network
+                                    </div>
+                                    <div style={{ fontSize: '1.4rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                                        99.99% Uptime
+                                    </div>
                                 </div>
                             </div>
                         </div>
