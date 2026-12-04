@@ -130,6 +130,7 @@ export default function Navbar() {
 
                     {/* Actions */}
                     <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <CurrencySelector />
                         <a
                             href="https://store.royalweb.in/"
                             target="_blank"
@@ -163,7 +164,6 @@ export default function Navbar() {
                         >
                             Sign Up
                         </a>
-                        <CurrencySelector />
                     </div>
                 </div>
             </nav>

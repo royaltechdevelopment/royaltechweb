@@ -1,11 +1,10 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
+import React from 'react'
 import Link from 'next/link'
-import { useCurrency, currencyRates } from '@/context/CurrencyContext'
 import {
     Server, HardDrive, Globe, Bot, LayoutGrid, Mail, Star, Info, FileText,
-    Terminal, Instagram, Youtube, MessagesSquare, ChevronDown, Shield, CreditCard,
+    Terminal, Instagram, Youtube, MessagesSquare, Shield, CreditCard,
     Activity, Wifi, Clock, RotateCcw, AlertTriangle,
 } from 'lucide-react'
 
@@ -16,20 +15,6 @@ const DiscordIcon = ({ size = 20, color = 'currentColor' }) => (
 )
 
 export default function Footer() {
-    const { currency, setCurrency } = useCurrency()
-    const [currencyOpen, setCurrencyOpen] = useState(false)
-    const dropdownRef = useRef(null)
-
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-                setCurrencyOpen(false)
-            }
-        }
-        document.addEventListener('mousedown', handleClickOutside)
-        return () => document.removeEventListener('mousedown', handleClickOutside)
-    }, [dropdownRef])
-
     return (
         <footer style={{
             background: '#020202',
@@ -114,72 +99,6 @@ export default function Footer() {
                     <div style={{ fontSize: '0.9rem', lineHeight: 1.6 }}>
                         <div style={{ color: '#888', marginBottom: '4px' }}>© 2026 Royal Tech Development, Inc. All rights reserved.</div>
                         <div style={{ color: '#666' }}>Developed with ❤️ by <span style={{ color: '#007bff', fontWeight: '600' }}>technobee_pro</span></div>
-                    </div>
-
-                    <div ref={dropdownRef} style={{ position: 'relative' }}>
-                        <button
-                            style={{
-                                background: currencyOpen ? 'rgba(255,255,255,0.05)' : 'transparent',
-                                border: '1px solid rgba(255,255,255,0.1)',
-                                borderRadius: '50px',
-                                padding: '8px 18px',
-                                color: '#fff',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '8px',
-                                cursor: 'pointer',
-                                fontSize: '0.9rem',
-                                transition: 'background 0.3s',
-                            }}
-                            onClick={() => setCurrencyOpen(!currencyOpen)}
-                        >
-                            <Globe size={16} color="#888" />
-                            <span>{currency}</span>
-                            <div style={{ display: 'flex', flexDirection: 'column', color: '#666', marginLeft: '4px' }}>
-                                <ChevronDown size={14} style={{ transform: currencyOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s' }} />
-                            </div>
-                        </button>
-
-                        {currencyOpen && (
-                            <div style={{
-                                position: 'absolute',
-                                bottom: 'calc(100% + 10px)',
-                                right: 0,
-                                background: '#111',
-                                border: '1px solid rgba(255,255,255,0.1)',
-                                borderRadius: '12px',
-                                padding: '8px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '4px',
-                                minWidth: '120px',
-                                zIndex: 10,
-                            }}>
-                                {Object.keys(currencyRates).map((curr) => (
-                                    <button
-                                        key={curr}
-                                        onClick={() => { setCurrency(curr); setCurrencyOpen(false) }}
-                                        style={{
-                                            background: currency === curr ? 'rgba(255,255,255,0.1)' : 'transparent',
-                                            border: 'none',
-                                            padding: '8px 12px',
-                                            borderRadius: '8px',
-                                            color: currency === curr ? '#fff' : '#888',
-                                            fontSize: '0.9rem',
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '10px',
-                                            transition: 'all 0.2s',
-                                        }}
-                                    >
-                                        <span style={{ fontWeight: 'bold' }}>{currencyRates[curr].symbol}</span>
-                                        {curr}
-                                    </button>
-                                ))}
-                            </div>
-                        )}
                     </div>
                 </div>
             </div>
