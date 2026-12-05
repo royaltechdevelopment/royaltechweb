@@ -109,14 +109,11 @@ export default function GTA5Page() {
                                 overflow: 'hidden',
                                 boxShadow: '0 40px 80px -20px rgba(0,0,0,0.6)',
                             }}>
-                                <div style={{
-                                    position: 'absolute',
-                                    inset: 0,
-                                    opacity: 0.3,
-                                    background: 'url(/images/covers/2.webp)',
-                                    backgroundSize: 'cover',
-                                    backgroundPosition: 'center',
-                                }} />
+                                <img
+                                    src="/images/covers/2.webp"
+                                    alt="GTA V FiveM Server"
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9, display: 'block' }}
+                                />
                                 <div style={{
                                     position: 'absolute',
                                     bottom: '20px',

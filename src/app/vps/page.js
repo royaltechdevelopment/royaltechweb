@@ -103,20 +103,17 @@ export default function VPSPage() {
                                 width: '100%',
                                 maxWidth: '450px',
                                 height: '400px',
-                                background: 'linear-gradient(135deg, rgba(0,123,255,0.2) 0%, rgba(0,0,0,0.4) 100%)',
+                                background: 'linear-gradient(135deg, rgba(0,123,255,0.15) 0%, rgba(0,0,0,0.3) 100%)',
                                 borderRadius: '32px',
                                 border: '1px solid rgba(255,255,255,0.08)',
                                 overflow: 'hidden',
                                 boxShadow: '0 40px 80px -20px rgba(0,0,0,0.6)',
                             }}>
-                                <div style={{
-                                    position: 'absolute',
-                                    inset: 0,
-                                    opacity: 0.3,
-                                    background: 'url(/images/vps12.png)',
-                                    backgroundSize: 'cover',
-                                    backgroundPosition: 'center',
-                                }} />
+                                <img
+                                    src="/images/vps12.png"
+                                    alt="Cloud VPS Server"
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9, display: 'block' }}
+                                />
                                 <div style={{
                                     position: 'absolute',
                                     bottom: '20px',
