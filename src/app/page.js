@@ -488,14 +488,14 @@ export default function Home() {
                             State-of-the-Art <span style={{ color: '#007bff' }}>Datacenters</span>
                         </h2>
                         <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '600px', margin: '0 auto' }}>
-                            Our servers are housed in tier-3 datacenters across USA, India, and Singapore with redundant power and cooling.
+                            Enterprise-grade facilities with tier-3 certification, redundant power, cooling, and 24/7 physical security.
                         </p>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
                         {[
-                            { title: 'USA Datacenter', desc: 'Primary Node · Tier-3 · DDoS Protected', img: '/images/background/nebula.webp' },
-                            { title: 'India Datacenter', desc: 'Mumbai Node · Tier-3 · Low Latency', img: '/images/background/galactic-oddsey.webp' },
-                            { title: 'Singapore Datacenter', desc: 'Asia Pacific Node · Tier-3 · Premium', img: '/images/background/nebula.webp' },
+                            { title: 'USA Facility', desc: 'Tier-3 Datacenter · Redundant Power · N+1 Cooling · 24/7 Security', img: '/images/background/nebula.webp' },
+                            { title: 'India Facility', desc: 'Tier-3 Datacenter · Mumbai · Uninterrupted Power · Biometric Access', img: '/images/background/galactic-oddsey.webp' },
+                            { title: 'Singapore Facility', desc: 'Tier-3 Datacenter · Asia Pacific · Precision Cooling · Physical Security', img: '/images/background/nebula.webp' },
                         ].map((item, idx) => (
                             <div key={item.title} className="glass-card" style={{ padding: '30px 24px', position: 'relative', overflow: 'hidden' }}>
                                 <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0.1, zIndex: 0 }}>
@@ -642,20 +642,20 @@ export default function Home() {
                             Deploy <span style={{ color: '#007bff' }}>Close to Your Players</span>
                         </h2>
                         <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
-                            Low-latency locations across USA, India, and Singapore for the best gaming experience.
+                            Choose the lowest-latency location for your game server. Closer location = smoother gameplay for your community.
                         </p>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
                         {[
-                            { loc: '🇺🇸 USA', node: 'Primary Node', desc: 'East Coast · Tier-3 · DDoS Protected', ping: 'Best for NA players' },
-                            { loc: '🇮🇳 India', node: 'Mumbai Node', desc: 'Mumbai · Tier-3 · Lowest Latency', ping: 'Best for South Asia' },
-                            { loc: '🇸🇬 Singapore', node: 'Asia Pacific Node', desc: 'Asia Pacific · Tier-3 · Premium', ping: 'Great for SE Asia & AUS' },
+                            { loc: '🇺🇸 North America', node: 'USA - East Coast', desc: 'Best for USA, Canada, Mexico players', ping: '~40-80ms' },
+                            { loc: '🇮🇳 South Asia', node: 'India - Mumbai', desc: 'Best for India, Pakistan, Middle East players', ping: '~10-30ms' },
+                            { loc: '🇸🇬 Asia Pacific', node: 'Singapore', desc: 'Best for SE Asia, Australia, Japan players', ping: '~50-100ms' },
                         ].map((item, idx) => (
                             <div key={idx} className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', background: 'rgba(15, 15, 20, 0.3)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '20px' }}>
                                 <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#fff' }}>{item.loc}</div>
                                 <div style={{ color: '#007bff', fontSize: '0.85rem', fontWeight: '700' }}>{item.node}</div>
                                 <p style={{ color: '#a0a0b0', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>{item.desc}</p>
-                                <div style={{ color: '#888', fontSize: '0.8rem', marginTop: 'auto' }}>{item.ping}</div>
+                                <div style={{ color: '#22c55e', fontSize: '1rem', fontWeight: '800', marginTop: 'auto' }}>{item.ping}</div>
                             </div>
                         ))}
                     </div>
