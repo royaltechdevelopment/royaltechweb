@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import {
@@ -13,10 +13,31 @@ import LogoSlider from '@/components/LogoSlider'
 
 export default function Home() {
     const [activeTab, setActiveTab] = useState('vps')
+    const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 900)
+    const [sliderIndex, setSliderIndex] = useState(0)
     const [pingModalOpen, setPingModalOpen] = useState(false)
     const [pingLocation, setPingLocation] = useState('usa')
     const [pingResult, setPingResult] = useState(null)
     const [isPinging, setIsPinging] = useState(false)
+
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < 900)
+        window.addEventListener('resize', handleResize)
+        return () => window.removeEventListener('resize', handleResize)
+    }, [])
+
+    const sliderImages = [
+        '/images/slider/creative-1.png',
+        '/images/slider/creative-2.png',
+        '/images/slider/creative-3.webp',
+    ]
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setSliderIndex((prev) => (prev + 1) % sliderImages.length)
+        }, 4000)
+        return () => clearInterval(timer)
+    }, [])
 
     const ips = {
         usa: '34.31.169.2',
@@ -142,113 +163,157 @@ export default function Home() {
                 <div style={{ maxWidth: '1200px', width: '100%', margin: '0 auto', padding: '0 16px' }}>
                     <div style={{
                         display: 'flex',
-                        flexDirection: 'column',
-                        gap: '32px',
-                        alignItems: 'center',
-                        textAlign: 'center',
+                        flexDirection: isMobile ? 'column' : 'row',
+                        gap: isMobile ? '32px' : '60px',
+                        alignItems: isMobile ? 'center' : 'center',
+                        justifyContent: 'center',
+                        flexWrap: 'wrap',
                     }}>
+                        {/* Text side */}
                         <div style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            background: 'rgba(0, 123, 255, 0.1)',
-                            border: '1px solid rgba(0, 123, 255, 0.2)',
-                            padding: '8px 16px',
-                            borderRadius: '50px',
-                            fontSize: '12px',
-                            fontWeight: '700',
-                            color: '#007bff',
-                            width: 'fit-content',
-                            margin: '0 auto',
+                            flex: isMobile ? 0 : 1,
+                            minWidth: '280px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '20px',
+                            textAlign: isMobile ? 'center' : 'left',
                         }}>
-                            <span style={{ width: '7px', height: '7px', background: '#007bff', borderRadius: '50%', boxShadow: '0 0 8px #007bff' }}></span>
-                            Premium Infrastructure
-                        </div>
-
-                        <h1 style={{
-                            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                            fontWeight: '900',
-                            lineHeight: 1.1,
-                            margin: 0,
-                            letterSpacing: '-1px',
-                            color: '#fff',
-                        }}>
-                            Deploy <span style={{ color: '#007bff' }}>Your Server</span><br />
-                            in Seconds
-                        </h1>
-
-                        <p style={{
-                            fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
-                            color: '#a0a0b0',
-                            margin: 0,
-                            lineHeight: 1.7,
-                            maxWidth: '600px',
-                            margin: '0 auto',
-                        }}>
-                            Experience raw performance and enterprise-grade DDoS protection for your game servers,
-                            VPS, and dedicated infrastructure. Built for developers and gamers.
-                        </p>
-
-                        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                            <Link href="/vps" className="btn-primary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
-                                Get Started <ChevronRight size={18} />
-                            </Link>
-                            <Link href="/game-hosting" className="btn-secondary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
-                                View Games
-                            </Link>
-                        </div>
-
-                        <div style={{ marginTop: '24px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
-                                <DollarSign size={14} color="#007bff" />
-                                <span>Prices in INR</span>
-                            </div>
-                            <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
-                                <Shield size={14} color="#007bff" />
-                                <span>DDoS Protected</span>
-                            </div>
-                            <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
-                                <Play size={14} color="#007bff" />
-                                <span>24/7 Uptime</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div style={{ width: '100%', maxWidth: '560px', display: 'flex', justifyContent: 'center', marginTop: '16px' }}>
-                        <div style={{
-                            position: 'relative',
-                            width: '100%',
-                            maxWidth: '480px',
-                            height: '360px',
-                            background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%)',
-                            borderRadius: '32px',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                            overflow: 'hidden',
-                            boxShadow: '0 40px 80px -20px rgba(0, 0, 0, 0.6)',
-                        }}>
-                            <img
-                                src="/images/vps12.png"
-                                alt="Server Infrastructure"
-                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9, display: 'block', filter: 'brightness(1.05) contrast(1.05)' }}
-                            />
                             <div style={{
-                                position: 'absolute',
-                                bottom: '20px',
-                                left: '20px',
-                                right: '20px',
-                                background: 'rgba(0, 0, 0, 0.6)',
-                                backdropFilter: 'blur(10px)',
-                                border: '1px solid rgba(255,255,255,0.08)',
-                                borderRadius: '16px',
-                                padding: '16px',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                background: 'rgba(0, 123, 255, 0.1)',
+                                border: '1px solid rgba(0, 123, 255, 0.2)',
+                                padding: '8px 16px',
+                                borderRadius: '50px',
+                                fontSize: '12px',
+                                fontWeight: '700',
+                                color: '#007bff',
+                                width: 'fit-content',
+                                margin: isMobile ? '0 auto' : 0,
                             }}>
-                                <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
-                                    Live Network
+                                <span style={{ width: '7px', height: '7px', background: '#007bff', borderRadius: '50%', boxShadow: '0 0 8px #007bff' }}></span>
+                                Premium Infrastructure
+                            </div>
+
+                            <h1 style={{
+                                fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+                                fontWeight: '900',
+                                lineHeight: 1.1,
+                                margin: 0,
+                                letterSpacing: '-1px',
+                                color: '#fff',
+                            }}>
+                                Deploy <span style={{ color: '#007bff' }}>Your Server</span><br />
+                                in Seconds
+                            </h1>
+
+                            <p style={{
+                                fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
+                                color: '#a0a0b0',
+                                margin: 0,
+                                lineHeight: 1.7,
+                                maxWidth: isMobile ? '320px' : '600px',
+                                margin: isMobile ? '0 auto' : 0,
+                            }}>
+                                Experience raw performance and enterprise-grade DDoS protection for your game servers,
+                                VPS, and dedicated infrastructure. Built for developers and gamers.
+                            </p>
+
+                            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-start' }}>
+                                <Link href="/vps" className="btn-primary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
+                                    Get Started <ChevronRight size={18} />
+                                </Link>
+                                <Link href="/game-hosting" className="btn-secondary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
+                                    View Games
+                                </Link>
+                            </div>
+
+                            <div style={{ marginTop: '24px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-start' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                                    <DollarSign size={14} color="#007bff" />
+                                    <span>Prices in INR</span>
                                 </div>
-                                <div style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                                    99.99% Uptime
+                                <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                                    <Shield size={14} color="#007bff" />
+                                    <span>DDoS Protected</span>
+                                </div>
+                                <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                                    <Play size={14} color="#007bff" />
+                                    <span>24/7 Uptime</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Image + Slider side */}
+                        <div style={{
+                            flex: isMobile ? 0 : 0,
+                            minWidth: '280px',
+                            maxWidth: isMobile ? '340px' : '560px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                        }}>
+                            <div style={{
+                                position: 'relative',
+                                width: '100%',
+                                height: isMobile ? 300 : 420,
+                                borderRadius: '32px',
+                                border: '1px solid rgba(255,255,255,0.08)',
+                                overflow: 'hidden',
+                                boxShadow: '0 40px 80px -20px rgba(0, 0, 0, 0.6)',
+                                background: '#0a0a0f',
+                            }}>
+                                <div style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    opacity: 0.6,
+                                    background: `url(${sliderImages[sliderIndex]})`,
+                                    backgroundSize: 'cover',
+                                    backgroundPosition: 'center',
+                                    transition: 'opacity 0.5s ease',
+                                }} />
+                                <img
+                                    src={sliderImages[sliderIndex]}
+                                    alt="Server Infrastructure"
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9, display: 'block', filter: 'brightness(1.05) contrast(1.05)' }}
+                                />
+                                <div style={{
+                                    position: 'absolute',
+                                    bottom: '20px',
+                                    left: '20px',
+                                    right: '20px',
+                                    background: 'rgba(0, 0, 0, 0.6)',
+                                    backdropFilter: 'blur(10px)',
+                                    border: '1px solid rgba(255,255,255,0.08)',
+                                    borderRadius: '16px',
+                                    padding: '16px',
+                                }}>
+                                    <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+                                        Live Network
+                                    </div>
+                                    <div style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                                        99.99% Uptime
+                                    </div>
+                                </div>
+                                {/* Slider dots */}
+                                <div style={{ position: 'absolute', bottom: '10px', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '6px' }}>
+                                    {sliderImages.map((_, i) => (
+                                        <div
+                                            key={i}
+                                            onClick={() => setSliderIndex(i)}
+                                            style={{
+                                                width: i === sliderIndex ? 24 : 8,
+                                                height: 8,
+                                                borderRadius: '4px',
+                                                background: i === sliderIndex ? '#007bff' : 'rgba(255,255,255,0.3)',
+                                                cursor: 'pointer',
+                                                transition: 'all 0.3s',
+                                            }}
+                                        />
+                                    ))}
                                 </div>
                             </div>
                         </div>
