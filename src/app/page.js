@@ -490,9 +490,9 @@ export default function Home() {
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
                         {[
-                            { title: 'USA Datacenter', desc: '34.31.169.2 · Tier-3 · DDoS Protected', img: '/images/background/nebula.webp' },
-                            { title: 'India Datacenter', desc: '138.252.100.1 · Tier-3 · Low Latency', img: '/images/background/galactic-oddsey.webp' },
-                            { title: 'Singapore Datacenter', desc: '51.79.177.117 · Tier-3 · Asia Pacific', img: '/images/background/nebula.webp' },
+                            { title: 'USA Datacenter', desc: 'Primary Node · Tier-3 · DDoS Protected', img: '/images/background/nebula.webp' },
+                            { title: 'India Datacenter', desc: 'Mumbai Node · Tier-3 · Low Latency', img: '/images/background/galactic-oddsey.webp' },
+                            { title: 'Singapore Datacenter', desc: 'Asia Pacific Node · Tier-3 · Premium', img: '/images/background/nebula.webp' },
                         ].map((item, idx) => (
                             <div key={item.title} className="glass-card" style={{ padding: '30px 24px', position: 'relative', overflow: 'hidden' }}>
                                 <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0.1, zIndex: 0 }}>
@@ -644,13 +644,13 @@ export default function Home() {
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
                         {[
-                            { loc: '🇺🇸 USA', ip: '34.31.169.2', desc: 'East Coast · Tier-3 · DDoS Protected', ping: 'Best for NA players' },
-                            { loc: '🇮🇳 India', ip: '138.252.100.1', desc: 'Mumbai · Tier-3 · Lowest Latency', ping: 'Best for South Asia' },
-                            { loc: '🇸🇬 Singapore', ip: '51.79.177.117', desc: 'Asia Pacific · Tier-3 · Premium', ping: 'Great for SE Asia & AUS' },
+                            { loc: '🇺🇸 USA', node: 'Primary Node', desc: 'East Coast · Tier-3 · DDoS Protected', ping: 'Best for NA players' },
+                            { loc: '🇮🇳 India', node: 'Mumbai Node', desc: 'Mumbai · Tier-3 · Lowest Latency', ping: 'Best for South Asia' },
+                            { loc: '🇸🇬 Singapore', node: 'Asia Pacific Node', desc: 'Asia Pacific · Tier-3 · Premium', ping: 'Great for SE Asia & AUS' },
                         ].map((item, idx) => (
                             <div key={idx} className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', background: 'rgba(15, 15, 20, 0.3)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '20px' }}>
                                 <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#fff' }}>{item.loc}</div>
-                                <div style={{ color: '#007bff', fontFamily: 'monospace', fontSize: '0.85rem' }}>{item.ip}</div>
+                                <div style={{ color: '#007bff', fontSize: '0.85rem', fontWeight: '700' }}>{item.node}</div>
                                 <p style={{ color: '#a0a0b0', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>{item.desc}</p>
                                 <div style={{ color: '#888', fontSize: '0.8rem', marginTop: 'auto' }}>{item.ping}</div>
                             </div>
