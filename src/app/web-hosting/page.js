@@ -1,11 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { CheckCircle2, ChevronRight, Cpu, Zap, Shield, Globe, Terminal, HardDrive } from 'lucide-react'
+import { CheckCircle2, ChevronRight, Globe, HardDrive, Shield, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { useCurrency } from '@/context/CurrencyContext'
 
-export default function VPSPage() {
+export default function WebHostingPage() {
     const { formatPrice, currencyRates, currency } = useCurrency()
 
     return (
@@ -13,39 +13,39 @@ export default function VPSPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '50px' }}>
                 <div>
                     <h1 style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '12px', letterSpacing: '-1px' }}>
-                        Cloud <span style={{ color: '#007bff' }}>VPS</span>
+                        Web <span style={{ color: '#007bff' }}>Hosting</span>
                     </h1>
                     <p style={{ color: '#a0a0b0', fontSize: '1.1rem' }}>
-                        Instantly deploy high-performance KVM instances.
+                        cPanel optimized hosting with SSD storage, free SSL, and one-click installs. Perfect for websites and blogs.
                     </p>
                 </div>
-                <Link href="https://store.royalweb.in/index.php?rp=/store/intel-performance-vps-hosting" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '12px 28px' }}>
+                <Link href="https://store.royalweb.in/index.php?rp=/store/web-hosting" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '12px 28px' }}>
                     Order Now <ChevronRight size={18} />
                 </Link>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '60px' }}>
-                <VPSFeature icon={<Zap size={24} />} title="Instant Setup" desc="Deploy in under 60 seconds." />
-                <VPSFeature icon={<HardDrive size={24} />} title="NVMe Storage" desc="Pure performance SSDs." />
-                <VPSFeature icon={<Shield size={24} />} title="DDoS Shield" desc="Advanced traffic filtering." />
-                <VPSFeature icon={<Globe size={24} />} title="Global Edge" desc="Low latency routing." />
+                <WebFeature icon={<Globe size={24} />} title="cPanel Included" desc="Industry standard control panel." />
+                <WebFeature icon={<HardDrive size={24} />} title="SSD Storage" desc="Fast storage for your website." />
+                <WebFeature icon={<Shield size={24} />} title="Free SSL" desc="Secure your site with HTTPS." />
+                <WebFeature icon={<Zap size={24} />} title="One-Click Installs" desc="WordPress, Joomla, and more." />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '60px' }}>
                 {[
-                    { plan: 'Starter', price: 300, popular: false, specs: '2 vCPU · 4 GB RAM', features: ['40 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
-                    { plan: 'Standard', price: 550, popular: true, specs: '4 vCPU · 16 GB RAM', features: ['100 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
-                    { plan: 'Pro', price: 950, popular: false, specs: '8 vCPU · 32 GB RAM', features: ['200 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
-                    { plan: 'Enterprise', price: 1400, popular: false, specs: '8 vCPU · 64 GB RAM', features: ['250 GB SSD', '1 Gbps', 'DDoS Protect', 'Full Root Access'] },
+                    { plan: 'Starter', price: 99, popular: false, specs: '1 Website · 2 GB RAM', features: ['10 GB SSD', 'Free SSL', 'cPanel', 'Weekly Backup'] },
+                    { plan: 'Standard', price: 199, popular: true, specs: '5 Websites · 4 GB RAM', features: ['50 GB SSD', 'Free SSL', 'cPanel', 'Daily Backup'] },
+                    { plan: 'Pro', price: 349, popular: false, specs: '10 Websites · 8 GB RAM', features: ['100 GB SSD', 'Free SSL', 'cPanel', 'Daily Backup'] },
+                    { plan: 'Enterprise', price: 599, popular: false, specs: 'Unlimited · 16 GB RAM', features: ['200 GB SSD', 'Free SSL', 'cPanel', 'Daily Backup'] },
                 ].map((p, idx) => (
-                    <VPSCard key={idx} p={p} formatPrice={formatPrice} currencyRates={currencyRates} currency={currency} />
+                    <WebCard key={idx} p={p} formatPrice={formatPrice} currencyRates={currencyRates} currency={currency} />
                 ))}
             </div>
         </div>
     )
 }
 
-function VPSFeature({ icon, title, desc }) {
+function WebFeature({ icon, title, desc }) {
     return (
         <div style={{ padding: '28px', background: 'rgba(255,255,255,0.02)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.05)' }}>
             <div style={{ color: '#007bff', marginBottom: '12px' }}>{icon}</div>
@@ -55,7 +55,7 @@ function VPSFeature({ icon, title, desc }) {
     )
 }
 
-function VPSCard({ p, formatPrice, currencyRates, currency }) {
+function WebCard({ p, formatPrice, currencyRates, currency }) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -100,7 +100,7 @@ function VPSCard({ p, formatPrice, currencyRates, currency }) {
                     </li>
                 ))}
             </ul>
-            <a href="https://store.royalweb.in/index.php?rp=/store/intel-performance-vps-hosting" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px' }}>
+            <a href="https://store.royalweb.in/index.php?rp=/store/web-hosting" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '12px' }}>
                 Get Started <ChevronRight size={18} />
             </a>
         </motion.div>
