@@ -4,9 +4,17 @@ import { motion } from 'framer-motion'
 import { CheckCircle2, ChevronRight, Activity, Shield, Globe, Lock, Terminal, Play } from 'lucide-react'
 import Link from 'next/link'
 import { useCurrency } from '@/context/CurrencyContext'
+import { useEffect, useState } from 'react'
 
 export default function GameProxyPage() {
     const { formatPrice, currencyRates, currency } = useCurrency()
+    const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 900)
+
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < 900)
+        window.addEventListener('resize', handleResize)
+        return () => window.removeEventListener('resize', handleResize)
+    }, [])
 
     return (
         <div style={{ minHeight: '100vh', position: 'relative', overflowX: 'hidden' }}>
@@ -27,7 +35,7 @@ export default function GameProxyPage() {
                     background: 'radial-gradient(circle at 20% 30%, rgba(0,123,255,0.15) 0%, transparent 50%)',
                 }} />
                 <div style={{ position: 'relative', zIndex: 10, maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '32px' : '60px', alignItems: 'center', flexWrap: 'wrap' }}>
                         <div>
                             <div style={{
                                 display: 'inline-flex',
