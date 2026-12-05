@@ -5,7 +5,7 @@ import Link from 'next/link'
 import {
     Menu, X, Server, Cpu, Globe, Gamepad2, Shield, Cubes, Bot,
     Activity, Gamepad, Info, Phone, FileText, Lock, RotateCcw, AlertTriangle,
-    ChevronDown
+    ChevronDown, HelpCircle
 } from 'lucide-react'
 import { useCurrency, currencyRates } from '@/context/CurrencyContext'
 
@@ -26,6 +26,7 @@ const MEGA_ITEMS = {
         { href: '/about', icon: <Info size={16} />, title: 'About Us' },
         { href: '/contact', icon: <Phone size={16} />, title: 'Contact Us' },
         { href: '/status', icon: <Activity size={16} />, title: 'Status' },
+        { href: '/faq', icon: <HelpCircle size={16} />, title: 'FAQ' },
     ],
     legal: [
         { href: '/legal/terms-of-service', icon: <FileText size={16} />, title: 'Terms of Service' },
