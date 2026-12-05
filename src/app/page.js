@@ -133,220 +133,122 @@ export default function Home() {
             <section style={{
                 position: 'relative',
                 zIndex: 10,
-                padding: '100px 16px 60px',
+                padding: '90px 16px 80px',
                 display: 'flex',
-                flexDirection: 'column',
-                gap: '0',
                 alignItems: 'center',
+                justifyContent: 'center',
+                overflow: 'hidden',
             }}>
-                <div style={{
-                    maxWidth: '1200px',
-                    width: '100%',
-                    margin: '0 auto',
-                    padding: '0 16px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '50px',
-                    alignItems: 'center',
-                }}>
-                    {/* Desktop: Side by side layout */}
+                <div style={{ maxWidth: '1200px', width: '100%', margin: '0 auto', padding: '0 16px' }}>
                     <div style={{
                         display: 'flex',
-                        flexDirection: 'row',
+                        flexDirection: 'column',
+                        gap: '32px',
                         alignItems: 'center',
-                        gap: '60px',
-                        width: '100%',
-                        flexWrap: 'wrap',
+                        textAlign: 'center',
                     }}>
-                        <div style={{ flex: 1, minWidth: '280px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <div style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '8px',
-                                background: 'rgba(0, 123, 255, 0.1)',
-                                border: '1px solid rgba(0, 123, 255, 0.2)',
-                                padding: '8px 16px',
-                                borderRadius: '50px',
-                                fontSize: '12px',
-                                fontWeight: '700',
-                                color: '#007bff',
-                                width: 'fit-content',
-                            }}>
-                                <span style={{ width: '7px', height: '7px', background: '#007bff', borderRadius: '50%', boxShadow: '0 0 8px #007bff' }}></span>
-                                Premium Infrastructure
-                            </div>
-                            <h1 style={{
-                                fontSize: '3rem',
-                                fontWeight: '900',
-                                lineHeight: 1.1,
-                                margin: 0,
-                                letterSpacing: '-1px',
-                                textAlign: 'left',
-                            }}>
-                                Deploy <span style={{ color: '#007bff' }}>Your Server</span><br />
-                                in Seconds
-                            </h1>
-                            <p style={{
-                                fontSize: '1.05rem',
-                                color: '#a0a0b0',
-                                margin: 0,
-                                maxWidth: '520px',
-                                lineHeight: 1.7,
-                                textAlign: 'left',
-                            }}>
-                                Experience raw performance and enterprise-grade DDoS protection for your game servers,
-                                VPS, and dedicated infrastructure. Built for developers and gamers.
-                            </p>
-                            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                                <Link href="/vps" className="btn-primary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
-                                    Get Started <ChevronRight size={18} />
-                                </Link>
-                                <Link href="/game-hosting" className="btn-secondary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
-                                    View Games
-                                </Link>
-                            </div>
-                            <div style={{ marginTop: '24px', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
-                                    <DollarSign size={14} color="#007bff" />
-                                    <span>Prices in INR</span>
-                                </div>
-                                <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
-                                    <Shield size={14} color="#007bff" />
-                                    <span>DDoS Protected</span>
-                                </div>
-                                <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
-                                    <Play size={14} color="#007bff" />
-                                    <span>24/7 Uptime</span>
-                                </div>
-                            </div>
+                        <div style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            background: 'rgba(0, 123, 255, 0.1)',
+                            border: '1px solid rgba(0, 123, 255, 0.2)',
+                            padding: '8px 16px',
+                            borderRadius: '50px',
+                            fontSize: '12px',
+                            fontWeight: '700',
+                            color: '#007bff',
+                            width: 'fit-content',
+                            margin: '0 auto',
+                        }}>
+                            <span style={{ width: '7px', height: '7px', background: '#007bff', borderRadius: '50%', boxShadow: '0 0 8px #007bff' }}></span>
+                            Premium Infrastructure
                         </div>
 
-                        <div style={{ flex: 0, minWidth: '300px', maxWidth: '500px', display: 'flex', justifyContent: 'center' }}>
-                            <div style={{
-                                position: 'relative',
-                                width: '100%',
-                                maxWidth: '450px',
-                                height: '380px',
-                                background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%)',
-                                borderRadius: '28px',
-                                border: '1px solid rgba(255,255,255,0.08)',
-                                overflow: 'hidden',
-                                boxShadow: '0 30px 60px -20px rgba(0, 0, 0, 0.5)',
-                            }}>
-                                <img
-                                    src="/images/vps12.png"
-                                    alt="Server Infrastructure"
-                                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, display: 'block' }}
-                                />
-                                <div style={{
-                                    position: 'absolute',
-                                    bottom: '16px',
-                                    left: '16px',
-                                    right: '16px',
-                                    background: 'rgba(0, 0, 0, 0.55)',
-                                    backdropFilter: 'blur(10px)',
-                                    border: '1px solid rgba(255,255,255,0.08)',
-                                    borderRadius: '14px',
-                                    padding: '14px',
-                                }}>
-                                    <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
-                                        Live Network
-                                    </div>
-                                    <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                                        99.99% Uptime
-                                    </div>
-                                </div>
+                        <h1 style={{
+                            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+                            fontWeight: '900',
+                            lineHeight: 1.1,
+                            margin: 0,
+                            letterSpacing: '-1px',
+                            color: '#fff',
+                        }}>
+                            Deploy <span style={{ color: '#007bff' }}>Your Server</span><br />
+                            in Seconds
+                        </h1>
+
+                        <p style={{
+                            fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
+                            color: '#a0a0b0',
+                            margin: 0,
+                            lineHeight: 1.7,
+                            maxWidth: '600px',
+                            margin: '0 auto',
+                        }}>
+                            Experience raw performance and enterprise-grade DDoS protection for your game servers,
+                            VPS, and dedicated infrastructure. Built for developers and gamers.
+                        </p>
+
+                        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                            <Link href="/vps" className="btn-primary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
+                                Get Started <ChevronRight size={18} />
+                            </Link>
+                            <Link href="/game-hosting" className="btn-secondary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
+                                View Games
+                            </Link>
+                        </div>
+
+                        <div style={{ marginTop: '24px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                                <DollarSign size={14} color="#007bff" />
+                                <span>Prices in INR</span>
+                            </div>
+                            <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                                <Shield size={14} color="#007bff" />
+                                <span>DDoS Protected</span>
+                            </div>
+                            <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.1)' }}></div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#888', fontSize: '12px' }}>
+                                <Play size={14} color="#007bff" />
+                                <span>24/7 Uptime</span>
                             </div>
                         </div>
                     </div>
 
-                    {/* Mobile: Stacked layout */}
-                    <div style={{ display: 'none', flexDirection: 'column', gap: '30px', alignItems: 'center', width: '100%' }}>
-                        <div style={{ textAlign: 'center' }}>
+                    <div style={{ width: '100%', maxWidth: '560px', display: 'flex', justifyContent: 'center', marginTop: '16px' }}>
+                        <div style={{
+                            position: 'relative',
+                            width: '100%',
+                            maxWidth: '480px',
+                            height: '360px',
+                            background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%)',
+                            borderRadius: '32px',
+                            border: '1px solid rgba(255,255,255,0.08)',
+                            overflow: 'hidden',
+                            boxShadow: '0 40px 80px -20px rgba(0, 0, 0, 0.6)',
+                        }}>
+                            <img
+                                src="/images/vps12.png"
+                                alt="Server Infrastructure"
+                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9, display: 'block', filter: 'brightness(1.05) contrast(1.05)' }}
+                            />
                             <div style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '8px',
-                                background: 'rgba(0, 123, 255, 0.1)',
-                                border: '1px solid rgba(0, 123, 255, 0.2)',
-                                padding: '8px 16px',
-                                borderRadius: '50px',
-                                fontSize: '12px',
-                                fontWeight: '700',
-                                color: '#007bff',
-                                width: 'fit-content',
-                                margin: '0 auto',
-                            }}>
-                                <span style={{ width: '7px', height: '7px', background: '#007bff', borderRadius: '50%', boxShadow: '0 0 8px #007bff' }}></span>
-                                Premium Infrastructure
-                            </div>
-                            <h1 style={{
-                                fontSize: '2.2rem',
-                                fontWeight: '900',
-                                lineHeight: 1.15,
-                                margin: 0,
-                                letterSpacing: '-1px',
-                                textAlign: 'center',
-                            }}>
-                                Deploy <span style={{ color: '#007bff' }}>Your Server</span><br />
-                                in Seconds
-                            </h1>
-                            <p style={{
-                                fontSize: '1rem',
-                                color: '#a0a0b0',
-                                margin: 0,
-                                maxWidth: '560px',
-                                lineHeight: 1.6,
-                                textAlign: 'center',
-                            }}>
-                                Experience raw performance and enterprise-grade DDoS protection for your game servers,
-                                VPS, and dedicated infrastructure. Built for developers and gamers.
-                            </p>
-                            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                                <Link href="/vps" className="btn-primary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
-                                    Get Started <ChevronRight size={18} />
-                                </Link>
-                                <Link href="/game-hosting" className="btn-secondary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
-                                    View Games
-                                </Link>
-                            </div>
-                        </div>
-                        <div style={{ width: '100%', maxWidth: '450px', display: 'flex', justifyContent: 'center' }}>
-                            <div style={{
-                                position: 'relative',
-                                width: '100%',
-                                maxWidth: '450px',
-                                height: '340px',
-                                background: 'linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%)',
-                                borderRadius: '28px',
+                                position: 'absolute',
+                                bottom: '20px',
+                                left: '20px',
+                                right: '20px',
+                                background: 'rgba(0, 0, 0, 0.6)',
+                                backdropFilter: 'blur(10px)',
                                 border: '1px solid rgba(255,255,255,0.08)',
-                                overflow: 'hidden',
-                                boxShadow: '0 30px 60px -20px rgba(0, 0, 0, 0.5)',
+                                borderRadius: '16px',
+                                padding: '16px',
                             }}>
-                                <img
-                                    src="/images/vps12.png"
-                                    alt="Server Infrastructure"
-                                    style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, display: 'block' }}
-                                />
-                                <div style={{
-                                    position: 'absolute',
-                                    bottom: '16px',
-                                    left: '16px',
-                                    right: '16px',
-                                    background: 'rgba(0, 0, 0, 0.55)',
-                                    backdropFilter: 'blur(10px)',
-                                    border: '1px solid rgba(255,255,255,0.08)',
-                                    borderRadius: '14px',
-                                    padding: '14px',
-                                }}>
-                                    <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
-                                        Live Network
-                                    </div>
-                                    <div style={{ fontSize: '1.2rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                                        99.99% Uptime
-                                    </div>
+                                <div style={{ color: '#888', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>
+                                    Live Network
+                                </div>
+                                <div style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff', background: 'linear-gradient(90deg, #fff, #007bff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                                    99.99% Uptime
                                 </div>
                             </div>
                         </div>
