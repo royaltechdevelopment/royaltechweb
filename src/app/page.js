@@ -15,6 +15,7 @@ export default function Home() {
     const [activeTab, setActiveTab] = useState('vps')
     const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 900)
     const [sliderIndex, setSliderIndex] = useState(0)
+    const [openFaq, setOpenFaq] = useState(null)
     const [pingModalOpen, setPingModalOpen] = useState(false)
     const [pingLocation, setPingLocation] = useState('usa')
     const [pingResult, setPingResult] = useState(null)
@@ -505,6 +506,195 @@ export default function Home() {
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: '800', color: '#fff', marginBottom: '10px' }}>{item.title}</h3>
                                     <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
                                 </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Testimonials / Reviews with Trustpilot */}
+            <section style={{ padding: '80px 16px', background: 'rgba(255,255,255,0.02)' }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 16px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                        <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
+                            Customer Reviews
+                        </div>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '12px', letterSpacing: '-1px' }}>
+                            Trusted by <span style={{ color: '#007bff' }}>Gamers & Developers</span>
+                        </h2>
+                        <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
+                            See what our customers say about Royal Tech Development.
+                        </p>
+                    </div>
+
+                    {/* Trustpilot Widget */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', justifyContent: 'center', marginBottom: '40px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '0.9rem', color: '#888' }}>Rated on Trustpilot</span>
+                        <a href="https://www.trustpilot.com/review/royalweb.in" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}>
+                            <span style={{ color: '#007bff', fontWeight: '800', fontSize: '1.1rem' }}>4.4 ★</span>
+                            <span style={{ color: '#a0a0b0', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Trustpilot</span>
+                        </a>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+                        {[
+                            {
+                                name: 'Rahul Sharma',
+                                role: 'Minecraft Server Owner',
+                                rating: 5,
+                                text: 'Best Minecraft hosting I have used. 20 TPS stable, zero lag, and setup was instant. Support is always online on Discord.',
+                                avatar: '/images/people/1.jpg'
+                            },
+                            {
+                                name: 'Priya Patel',
+                                role: 'VPS Customer',
+                                rating: 5,
+                                text: 'Deployed my VPS in under 60 seconds. NVMe storage is blazing fast and DDoS protection actually works during attacks.',
+                                avatar: '/images/people/2.jpg'
+                            },
+                            {
+                                name: 'Arjun Singh',
+                                role: 'Game Developer',
+                                rating: 4,
+                                text: 'Great prices in INR and the India datacenter gives me amazing ping for my Rust server. Highly recommended.',
+                                avatar: '/images/people/3.jpg'
+                            }
+                        ].map((review, idx) => (
+                            <div key={idx} className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px', background: 'rgba(15, 15, 20, 0.3)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '20px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                    <img src={review.avatar} alt={review.name} style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
+                                    <div>
+                                        <div style={{ fontWeight: '800', color: '#fff', fontSize: '1rem' }}>{review.name}</div>
+                                        <div style={{ color: '#888', fontSize: '0.85rem' }}>{review.role}</div>
+                                    </div>
+                                </div>
+                                <div style={{ color: '#fbbf24', fontSize: '1.2rem' }}>
+                                    {[1, 2, 3, 4, 5].map((star) => (
+                                        <span key={star} style={{ marginRight: '2px' }}>{star <= review.rating ? '★' : '☆'}</span>
+                                    ))}
+                                </div>
+                                <p style={{ color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6, margin: 0, fontStyle: 'italic' }}>
+                                    "{review.text}"
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Feature Comparison Table */}
+            <section style={{ padding: '80px 16px' }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 16px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                        <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
+                            Royal Tech vs Others
+                        </div>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '12px', letterSpacing: '-1px' }}>
+                            Why Choose <span style={{ color: '#007bff' }}>Us?</span>
+                        </h2>
+                        <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
+                            Compare our features with traditional hosting providers.
+                        </p>
+                    </div>
+                    <div style={{ overflowX: 'auto', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.05)', background: 'rgba(15, 15, 20, 0.3)' }}>
+                        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+                            <thead>
+                                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                                    <th style={{ padding: '16px', color: '#fff', fontWeight: '800', textAlign: 'left' }}>Feature</th>
+                                    <th style={{ padding: '16px', color: '#007bff', fontWeight: '800', textAlign: 'center' }}>Royal Tech</th>
+                                    <th style={{ padding: '16px', color: '#888', fontWeight: '600', textAlign: 'center' }}>Others</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {[
+                                    { feat: 'DDoS Protection', royal: 'Multi-Tbps Mitigation', other: 'Basic / Paid Extra' },
+                                    { feat: 'Storage Type', royal: 'NVMe SSD', other: 'SATA HDD / SSD' },
+                                    { feat: 'Setup Time', royal: 'Under 60 Seconds', other: 'Hours to Days' },
+                                    { feat: 'Support', royal: '24/7 Discord + Ticket', other: 'Email Only / Limited' },
+                                    { feat: 'Datacenter Locations', royal: 'USA · India · Singapore', other: '1-2 Locations' },
+                                    { feat: 'Control Panel', royal: 'Pterodactyl / Custom', other: 'Basic Panel' },
+                                    { feat: 'Pricing Currency', royal: 'INR Friendly', other: 'USD Only' },
+                                    { feat: 'Uptime Guarantee', royal: '99.99%', other: '99.0%' },
+                                ].map((row, idx) => (
+                                    <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)', background: idx % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent' }}>
+                                        <td style={{ padding: '14px 16px', color: '#e0e0e0' }}>{row.feat}</td>
+                                        <td style={{ padding: '14px 16px', color: '#22c55e', fontWeight: '700', textAlign: 'center' }}>✔ {row.royal}</td>
+                                        <td style={{ padding: '14px 16px', color: '#888', textAlign: 'center' }}>✘ {row.other}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            {/* Server Locations / Network Map */}
+            <section style={{ padding: '80px 16px', background: 'rgba(255,255,255,0.02)' }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 16px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                        <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
+                            Global Network
+                        </div>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '12px', letterSpacing: '-1px' }}>
+                            Deploy <span style={{ color: '#007bff' }}>Close to Your Players</span>
+                        </h2>
+                        <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
+                            Low-latency locations across USA, India, and Singapore for the best gaming experience.
+                        </p>
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+                        {[
+                            { loc: '🇺🇸 USA', ip: '34.31.169.2', desc: 'East Coast · Tier-3 · DDoS Protected', ping: 'Best for NA players' },
+                            { loc: '🇮🇳 India', ip: '138.252.100.1', desc: 'Mumbai · Tier-3 · Lowest Latency', ping: 'Best for South Asia' },
+                            { loc: '🇸🇬 Singapore', ip: '51.79.177.117', desc: 'Asia Pacific · Tier-3 · Premium', ping: 'Great for SE Asia & AUS' },
+                        ].map((item, idx) => (
+                            <div key={idx} className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', background: 'rgba(15, 15, 20, 0.3)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '20px' }}>
+                                <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#fff' }}>{item.loc}</div>
+                                <div style={{ color: '#007bff', fontFamily: 'monospace', fontSize: '0.85rem' }}>{item.ip}</div>
+                                <p style={{ color: '#a0a0b0', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>{item.desc}</p>
+                                <div style={{ color: '#888', fontSize: '0.8rem', marginTop: 'auto' }}>{item.ping}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* FAQ Section */}
+            <section style={{ padding: '80px 16px' }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0 16px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                        <div className="badge" style={{ background: 'rgba(0, 123, 255, 0.1)', color: '#007bff', border: '1px solid rgba(0, 123, 255, 0.2)' }}>
+                            Frequently Asked
+                        </div>
+                        <h2 style={{ fontSize: '2.2rem', fontWeight: '900', marginBottom: '12px', letterSpacing: '-1px' }}>
+                            Got <span style={{ color: '#007bff' }}>Questions?</span>
+                        </h2>
+                        <p style={{ color: '#a0a0b0', fontSize: '0.95rem', maxWidth: '560px', margin: '0 auto' }}>
+                            Everything you need to know about Royal Tech Development.
+                        </p>
+                    </div>
+                    <div style={{ maxWidth: '700px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        {[
+                            { q: 'Is DDoS protection included in all plans?', a: 'Yes, all our VPS, dedicated, and game hosting plans come with enterprise-grade DDoS mitigation at no extra cost.' },
+                            { q: 'How fast is server setup?', a: 'Servers are provisioned instantly after payment. You get access within 60 seconds.' },
+                            { q: 'Where are your datacenters located?', a: 'We have datacenters in USA, India, and Singapore. You can choose your location during deployment.' },
+                            { q: 'What payment methods do you accept?', a: 'We accept UPI, PayPal, Credit/Debit cards, and Crypto. Prices are displayed in INR.' },
+                            { q: 'Do you offer refunds?', a: 'Yes, we have a 7-day refund policy for unused services. Check our Refund Policy page for details.' },
+                            { q: 'Can I upgrade my plan later?', a: 'Absolutely. You can upgrade your RAM, CPU, or storage anytime from your client area.' },
+                        ].map((item, idx) => (
+                            <div key={idx} style={{ border: '1px solid rgba(255,255,255,0.05)', borderRadius: '16px', overflow: 'hidden', background: 'rgba(15, 15, 20, 0.3)' }}>
+                                <button
+                                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                                    style={{ width: '100%', padding: '16px 20px', textAlign: 'left', background: 'none', border: 'none', color: '#fff', fontWeight: '700', fontSize: '1rem', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                                >
+                                    <span>{item.q}</span>
+                                    <span style={{ color: '#007bff', fontSize: '1.2rem' }}>{openFaq === idx ? '▲' : '▼'}</span>
+                                </button>
+                                {openFaq === idx && (
+                                    <div style={{ padding: '0 20px 16px', color: '#a0a0b0', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                                        {item.a}
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
