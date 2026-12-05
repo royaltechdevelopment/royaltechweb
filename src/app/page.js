@@ -323,6 +323,9 @@ export default function Home() {
                 </div>
             </section>
 
+            {/* Logo Slider */}
+            <LogoSlider />
+
             {/* Our Services - Tabs with Description + Image + Button */}
             <section style={{ padding: '80px 16px 40px', position: 'relative', zIndex: 10 }}>
                 <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
@@ -700,9 +703,6 @@ export default function Home() {
                     </div>
                 </div>
             </section>
-
-            {/* Logo Slider */}
-            <LogoSlider />
 
             {/* CTA Section */}
             <section style={{ padding: '70px 16px' }}>
