@@ -401,6 +401,13 @@ function MobileMenuSection({ title, groups }) {
 function CurrencySelector() {
     const { currency, setCurrency } = useCurrency()
     const [open, setOpen] = useState(false)
+    const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 900)
+
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < 900)
+        window.addEventListener('resize', handleResize)
+        return () => window.removeEventListener('resize', handleResize)
+    }, [])
 
     return (
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -429,7 +436,7 @@ function CurrencySelector() {
             {open && (
                 <div style={{
                     position: 'absolute',
-                    top: 'calc(100% + 8px)',
+                    ...(isMobile ? { bottom: 'calc(100% + 8px)', top: 'auto' } : { top: 'calc(100% + 8px)' }),
                     right: 0,
                     background: '#111',
                     border: '1px solid rgba(255,255,255,0.1)',
